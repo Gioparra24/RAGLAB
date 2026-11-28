@@ -1,7 +1,7 @@
 {
-  "pdf_path": "Anillos.pdf",
+  "pdf_path": "libro.pdf",
   "deeplake": {
-    "dataset_path": "deeplake_db/anillos",
+    "dataset_path": "deeplake_db/libro",
     "read_only": true,
     "overwrite": true
   },
@@ -16,18 +16,18 @@
     "separators": ["\n\n", "\n", ".", " ", ""]
   },
   "retrieval": {
-    "k": 1
+    "k": 3
   },
   "llm": {
     "api_base": "https://openrouter.ai/api/v1",
-    "model_name": "cohere/north-mini-code:free",
+    "model_name": "openrouter/free",
     "temperature": 0.5
   },
   "memory": {
     "type": "summary",
     "enabled": true,
-    "summary_model": "cohere/north-mini-code:free",
+    "summary_model": "openrouter/free",
     "max_summary_length": 5000
   },
-  "system_instruction": "Eres el fan mas experto en el señor de los anillos."
+  "system_instruction": "Eres el fan mas experto en crepusculo."
 }

@@ -53,7 +53,7 @@ python modulo-etica/ejercicios/03_rag_con_salvaguardas.py
 python modulo-etica/ejercicios/04_agente_con_salvaguardas.py --preguntar
 ```
 
-La primera ejecución de los ejercicios 1 y 2 descarga los datos públicos de COMPAS de ProPublica. El laboratorio RAG funciona sin clave API; la opción `--llm` requiere una clave de OpenRouter configurada en `.env`.
+La primera ejecución de los ejercicios 1 y 2 descarga los datos públicos de COMPAS de ProPublica. El laboratorio RAG funciona sin clave API; la opción `--llm` requiere una clave de OpenRouter configurada en `secrets/.env`.
 
 ## Publicar el tablero final
 

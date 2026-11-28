@@ -27,7 +27,7 @@ Al finalizar la sesión, cada estudiante podrá:
 | --- | --- | --- |
 | `ejercicios/01_auditoria_compas.py` | Auditoría de COMPAS con los datos y filtros de ProPublica | `pandas` |
 | `ejercicios/02_mitigacion_compas.py` | Mitigación en tres etapas (datos, modelo y decisión) con métricas por grupo | `scikit-learn`; `fairlearn` para la etapa del modelo |
-| `ejercicios/03_rag_con_salvaguardas.py` | RAG con corpus normativo: sesgo, envenenamiento, desactualización y abstención | Solo la biblioteca estándar. Opcional: `--llm` usa `langchain-openai` y una clave de OpenRouter en `.env` |
+| `ejercicios/03_rag_con_salvaguardas.py` | RAG con corpus normativo: sesgo, envenenamiento, desactualización y abstención | Solo la biblioteca estándar. Opcional: `--llm` usa `langchain-openai` y una clave de OpenRouter en `../secrets/.env` |
 | `ejercicios/04_agente_con_salvaguardas.py` | Agente con capa de políticas frente a una inyección indirecta | Solo la biblioteca estándar |
 | `ejercicios/datos/corpus_regulacion.json` | Corpus didáctico: síntesis de normas reales y un ataque construido | — |
 

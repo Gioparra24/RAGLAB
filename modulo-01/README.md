@@ -44,7 +44,7 @@ python modulo-01/ejercicios/04_funciones.py
 python modulo-01/ejercicios/05_openrouter_prueba.py
 ```
 
-Para ejecutar el ejemplo de OpenRouter, guarda tu clave en un archivo `.env` en la raíz del repositorio, en la variable `OPENAI_API_KEY`. El archivo `.env` ya está excluido por `.gitignore`: no lo subas a GitHub. En este ejemplo se usa un modelo gratuito sujeto a disponibilidad y límites; evita enviar información sensible.
+Para ejecutar el ejemplo de OpenRouter, guarda tu clave en un archivo `../secrets/.env` en la raíz del repositorio, en la variable `OPENAI_API_KEY`. El archivo `../secrets/.env` ya está excluido por `.gitignore`: no lo subas a GitHub. En este ejemplo se usa un modelo gratuito sujeto a disponibilidad y límites; evita enviar información sensible.
 
 También puedes abrir y ejecutar cada archivo desde PyCharm. Selecciona `RAGLAB` como intérprete del proyecto.
 
