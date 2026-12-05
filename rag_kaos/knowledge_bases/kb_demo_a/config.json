@@ -1,0 +1,24 @@
+{
+  "kb_id": "kb_demo_a",
+  "name": "Protocolo de Sanidad Animal",
+  "description": "Guía oficial de protocolos veterinarios y sanitarios para ganadería bovina y porcina.",
+  "is_active": true,
+  "embedding_provider": "huggingface",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunk_size": 400,
+  "chunk_overlap": 60,
+  "normal_mode": {
+    "top_k": 3,
+    "min_score": 0.10,
+    "max_tokens": 500,
+    "temperature": 0.1
+  },
+  "high_mode": {
+    "top_k": 8,
+    "min_score": 0.08,
+    "max_tokens": 1200,
+    "temperature": 0.2,
+    "rerank": true
+  },
+  "system_prompt": "Eres un asistente veterinario experto en sanidad animal. Responde siempre basándote exclusivamente en los fragmentos del protocolo oficial recuperados. Cita la sección del documento entre corchetes. Si la información no está disponible en los fragmentos, indícalo explícitamente sin inventar respuestas."
+}
