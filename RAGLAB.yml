@@ -25,6 +25,7 @@ dependencies:
       - deeplake==3.9.3
       - pypdf>=4.0.0
       - openai==1.109.1
+      - python-multipart
       - aioboto3==15.4.0
       - aiobotocore==2.25.0
       - aiofiles==25.1.0

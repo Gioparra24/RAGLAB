@@ -11,6 +11,8 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from api.rag_errors import RagAPIError
+from api.rag_routes import router as rag_router
 from api.routes import router
 
 ALLOWED_ORIGINS = [
@@ -31,7 +33,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=ALLOWED_ORIGINS,
         allow_credentials=True,
-        allow_methods=["*"],
+        allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["*"],
     )
 
@@ -39,6 +41,16 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def validation_error_handler(request: Request, exc: RequestValidationError):
+        if request.url.path.startswith("/api/rag/"):
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "error": {
+                        "code": "validation_error",
+                        "message": "La solicitud no cumple el contrato.",
+                    }
+                },
+            )
         messages = []
         for error in exc.errors():
             loc = " → ".join(str(x) for x in error.get("loc", []))
@@ -49,7 +61,22 @@ def create_app() -> FastAPI:
             content={"error": "validation_error", "detail": messages},
         )
 
+    @app.exception_handler(RagAPIError)
+    async def rag_error_handler(request: Request, exc: RagAPIError):
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"error": {"code": exc.code, "message": exc.message}},
+        )
+
     app.include_router(router)
+    app.include_router(rag_router)
+
+    def recover_rag_documents() -> None:
+        from api import rag_routes
+
+        rag_routes.store.recover_interrupted()
+
+    app.add_event_handler("startup", recover_rag_documents)
 
     return app
 

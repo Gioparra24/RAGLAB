@@ -150,6 +150,7 @@ activemq-data/
 
 # Environments
 secrets/.env
+.rag_data/
 .envrc
 .venv
 env/

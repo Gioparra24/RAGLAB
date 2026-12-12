@@ -20,7 +20,9 @@ from __future__ import annotations
 
 import sys
 import io
+import warnings
 from io import StringIO
+import unittest
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -50,7 +52,7 @@ def mock_chat(answer: str):
 
 # ── TestHealth ─────────────────────────────────────────────────────────────
 
-class TestHealth:
+class TestHealth(unittest.TestCase):
 
     def test_health_sin_clave(self):
         """Health devuelve 200 aunque OPENAI_API_KEY no esté configurada."""
@@ -78,7 +80,7 @@ class TestHealth:
 
 # ── TestChatSuccess ────────────────────────────────────────────────────────
 
-class TestChatSuccess:
+class TestChatSuccess(unittest.TestCase):
 
     def test_chat_sin_historial(self):
         """POST /api/chat sin historial devuelve 200 con answer y sources vacío."""
@@ -131,7 +133,7 @@ class TestChatSuccess:
 
 # ── TestMessageOrder ───────────────────────────────────────────────────────
 
-class TestMessageOrder:
+class TestMessageOrder(unittest.TestCase):
 
     def test_orden_historial_mas_pregunta(self):
         """Los mensajes al modelo son: historial en orden + question al final."""
@@ -205,7 +207,7 @@ class TestMessageOrder:
 
 # ── TestValidation ─────────────────────────────────────────────────────────
 
-class TestValidation:
+class TestValidation(unittest.TestCase):
 
     def test_question_limite_8000_valido(self):
         """question exactamente 8000 caracteres se acepta."""
@@ -336,7 +338,7 @@ class TestValidation:
 
 # ── TestProviderErrors ─────────────────────────────────────────────────────
 
-class TestProviderErrors:
+class TestProviderErrors(unittest.TestCase):
 
     def _post(self, exc):
         """Helper: hace POST /api/chat con un mock que lanza exc."""
@@ -422,7 +424,7 @@ class TestProviderErrors:
 
 # ── TestNoSecretsInResponses ───────────────────────────────────────────────
 
-class TestNoSecretsInResponses:
+class TestNoSecretsInResponses(unittest.TestCase):
 
     API_KEY_FRAGMENT = "sk-or-v1"
 
@@ -456,7 +458,7 @@ class TestNoSecretsInResponses:
 
 # ── TestCORS ───────────────────────────────────────────────────────────────
 
-class TestCORS:
+class TestCORS(unittest.TestCase):
 
     def test_origen_permitido_localhost_8000(self):
         """Origin http://localhost:8000 recibe cabecera CORS."""
@@ -488,7 +490,7 @@ class TestCORS:
 
 # ── TestNoConsoleOnImport ──────────────────────────────────────────────────
 
-class TestNoConsoleOnImport:
+class TestNoConsoleOnImport(unittest.TestCase):
 
     def test_importar_app_no_produce_salida(self):
         """Importar api.app no produce ninguna salida en stdout ni stderr."""
@@ -496,8 +498,14 @@ class TestNoConsoleOnImport:
         old_stdout, old_stderr = sys.stdout, sys.stderr
         sys.stdout = sys.stderr = StringIO()
         try:
-            import api.app as _app_module
-            importlib.reload(_app_module)
+            with warnings.catch_warnings():
+                warnings.filterwarnings(
+                    "ignore",
+                    category=DeprecationWarning,
+                    module="fastapi.routing",
+                )
+                import api.app as _app_module
+                importlib.reload(_app_module)
             stdout_output = sys.stdout.getvalue()
             stderr_output = sys.stderr.getvalue()
         finally:
@@ -525,7 +533,13 @@ class TestNoConsoleOnImport:
         sys.stdout = StringIO()
         try:
             import api.routes as _routes_module
-            importlib.reload(_routes_module)
+            with warnings.catch_warnings():
+                warnings.filterwarnings(
+                    "ignore",
+                    category=DeprecationWarning,
+                    module="fastapi.routing",
+                )
+                importlib.reload(_routes_module)
             output = sys.stdout.getvalue()
         finally:
             sys.stdout = old_stdout
