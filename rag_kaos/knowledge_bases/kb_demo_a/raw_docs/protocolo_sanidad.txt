@@ -1,0 +1,58 @@
+PROTOCOLO OFICIAL DE SANIDAD ANIMAL — EDICIÓN 2024
+Ministerio de Agricultura y Ganadería
+========================================================
+
+CAPÍTULO 1: VACUNACIÓN OBLIGATORIA EN BOVINOS
+
+Artículo 1.1 — Fiebre Aftosa
+Todos los bovinos mayores de 3 meses deben ser vacunados contra la fiebre aftosa cada seis meses. La vacunación debe realizarse con vacuna polivalente aprobada por el SENASA. El certificado de vacunación debe conservarse por un mínimo de dos años. Los animales vacunados deben ser identificados con un arete de color amarillo en la oreja derecha.
+
+Artículo 1.2 — Brucelosis
+La vacunación contra brucelosis es obligatoria en hembras bovinas entre los 3 y 8 meses de edad. Se utilizará la cepa RB51. Las hembras vacunadas deben ser marcadas con la letra V en la tabla del cuello derecho. Está prohibido vacunar hembras gestantes. El veterinario acreditado debe registrar el lote y número de dosis aplicadas en el sistema RENSPA dentro de las 48 horas siguientes.
+
+Artículo 1.3 — Carbunclo
+La vacuna contra el carbunclo bacteridiano es obligatoria en zonas de riesgo declaradas por autoridad sanitaria regional. Se aplica una dosis anual a partir de los 6 meses de vida. No se debe sacrificar ni desangrar animales fallecidos por sospecha de carbunclo; deben ser incinerados in situ.
+
+CAPÍTULO 2: CUARENTENA Y MOVIMIENTOS PECUARIOS
+
+Artículo 2.1 — Período de cuarentena preventiva
+Todo animal ingresado a un establecimiento productivo desde otra provincia o país debe permanecer en cuarentena preventiva durante 15 días corridos. Durante este período el animal debe ser evaluado clínicamente cada 72 horas y mantenerse en instalaciones separadas del rodeo general con bebedero y comedero exclusivos.
+
+Artículo 2.2 — Documentación para movilización
+El traslado de bovinos requiere: (a) Documento de Tránsito Electrónico (DTE) emitido por SENASA; (b) certificado sanitario con antigüedad no mayor a 5 días; (c) identificación individual mediante arete oficial RENSPA. La falta de cualquiera de estos documentos dará lugar a la retención del vehículo y los animales en el puesto de control más próximo.
+
+Artículo 2.3 — Restricciones en caso de alerta epidemiológica
+Ante la declaración de alerta epidemiológica de nivel 2 o superior, queda suspendida toda movilización de animales sensibles en el área afectada hasta resolución sanitaria de la autoridad competente. Los propietarios tienen la obligación de reportar cualquier signo clínico compatible dentro de las 24 horas de observado.
+
+CAPÍTULO 3: MANEJO SANITARIO EN PORCINOS
+
+Artículo 3.1 — Vacunación en cerdos
+El esquema de vacunación mínimo en porcinos incluye: Mycoplasma hyopneumoniae (2 dosis a las 3 y 5 semanas de vida), Circovirus porcino tipo 2 (1 dosis a las 3 semanas), Leptospirosis (2 dosis anuales en reproductores). Las cerdas gestantes deben recibir refuerzo contra colibacilos 4 semanas antes del parto.
+
+Artículo 3.2 — Bioseguridad en granjas porcinas
+El acceso a las naves de producción debe estar restringido a personal autorizado con ropa y calzado exclusivo. Se debe implementar un arco de desinfección a la entrada con solución de amonio cuaternario al 0.5% renovada cada 24 horas. Los visitantes deben registrarse en el libro de visitas y cumplir un período de descanso de 48 horas tras visitar otras granjas porcinas.
+
+Artículo 3.3 — Gestión de mortalidad en porcinos
+Los animales muertos deben ser retirados de las naves en un máximo de 2 horas tras la constatación del óbito. Las opciones de disposición aceptadas son: compostaje en celda habilitada, digestión anaerobia en biodigestor autorizado o incineración. Queda prohibido el enterramiento sin tratamiento previo en zonas con nivel freático menor a 3 metros.
+
+CAPÍTULO 4: TRAZABILIDAD Y REGISTROS
+
+Artículo 4.1 — Sistema de identificación individual
+Todo bovino nacido en establecimiento registrado debe ser identificado con arete doble (auricular derecho e izquierdo) antes de los 30 días de vida. El número de arete debe coincidir con el registrado en RENSPA. La pérdida de arete debe ser comunicada a SENASA dentro de los 5 días hábiles.
+
+Artículo 4.2 — Libro de existencias
+El productor debe llevar un libro de existencias actualizado con altas (nacimientos, compras, ingresos), bajas (muertes, ventas, faena) y movimientos internos. Este registro debe estar disponible para inspección en cualquier momento y conservarse por un mínimo de 5 años.
+
+Artículo 4.3 — Auditorías sanitarias
+Los establecimientos con más de 500 cabezas de ganado están sujetos a auditoría sanitaria anual obligatoria por veterinario acreditado. Los establecimientos con antecedente de enfermedad de declaración obligatoria quedan sujetos a auditoría semestral durante los 2 años posteriores al cierre del foco.
+
+CAPÍTULO 5: MEDICAMENTOS Y TRATAMIENTOS
+
+Artículo 5.1 — Uso de antibióticos
+El uso de antibióticos en animales de producción requiere prescripción veterinaria escrita. Se deben respetar los períodos de retiro establecidos en el prospecto antes de la faena o extracción de leche. La administración de antibióticos de importancia crítica para la medicina humana (fluoroquinolonas, cefalosporinas de 3ª y 4ª generación) queda restringida a casos de estricta necesidad terapéutica documentada.
+
+Artículo 5.2 — Almacenamiento de medicamentos
+Los medicamentos veterinarios deben almacenarse según las indicaciones del fabricante: productos termolábiles en refrigerador a 2–8 °C, vacunas en nevera portátil con cadena de frío durante el transporte. No deben utilizarse productos con fecha de vencimiento superada. El stock debe registrarse en el libro de medicación.
+
+Artículo 5.3 — Plaguicidas y antiparasitarios
+Los tratamientos contra ectoparásitos (garrapatas, piojos, moscas) deben alternarse entre principios activos de distinta familia química para prevenir resistencias. Se recomienda realizar diagnóstico de resistencias cada 2 años en establecimientos con historia de fallo de tratamiento. Los recipientes vacíos de plaguicidas deben ser devueltos al distribuidor para su tratamiento como residuo peligroso.

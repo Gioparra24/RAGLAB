@@ -1,0 +1,19 @@
+secrets/*.env
+knowledge_bases/*/vector_store/*
+knowledge_bases/*/processed_chunks/*
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Mantener visibles
+!secrets/.gitkeep
+!secrets/*.example
+!knowledge_bases/*/vector_store/.gitkeep
+!knowledge_bases/*/processed_chunks/.gitkeep

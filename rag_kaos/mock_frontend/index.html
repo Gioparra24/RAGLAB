@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHATLAB</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a24;
+      --surface2: #202433;
+      --border: #30364a;
+      --accent: #8b5cf6;
+      --accent-strong: #9f7aea;
+      --text: #f1f5f9;
+      --muted: #a1a9bb;
+      --ready: #22c55e;
+      --pending: #f59e0b;
+      --failed: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: Inter, Segoe UI, sans-serif; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    .app { min-height: 100vh; display: grid; grid-template-rows: 64px 1fr; }
+    .header { display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .brand { color: var(--accent-strong); font-weight: 800; letter-spacing: .02em; }
+    .tabs { display: flex; gap: 6px; margin-left: 16px; }
+    .tab { border: 1px solid transparent; background: transparent; color: var(--muted); border-radius: 8px; padding: 8px 12px; }
+    .tab.active { border-color: var(--accent); color: var(--text); background: #241a3a; }
+    .header-status { margin-left: auto; color: var(--muted); font-size: 13px; }
+    .view { min-height: 0; }
+    .chat-layout { height: calc(100vh - 64px); display: grid; grid-template-columns: 150px minmax(0, 1fr); }
+    .sidebar { border-right: 1px solid var(--border); background: var(--surface); padding: 16px 10px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .search-input { width: 100%; border: 1px solid transparent; border-radius: 7px; background: #10131d; color: var(--text); padding: 8px 10px; }
+    .search-input:focus { outline: 1px solid var(--accent); }
+    .chat-list { display: grid; gap: 4px; }
+    .chat-row { display: grid; grid-template-columns: 1fr 18px 18px; align-items: center; min-width: 0; border: 1px solid transparent; border-radius: 7px; padding: 7px 6px; color: var(--muted); }
+    .chat-row.active { background: #202433; border-color: #343b52; color: var(--text); }
+    .chat-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-row button { border: 0; background: transparent; color: var(--muted); padding: 2px; }
+    .sidebar-title { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .chat-main { min-width: 0; display: grid; grid-template-rows: 1fr auto; }
+    .messages { min-height: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .composer { display: flex; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--border); }
+    .composer textarea { width: 100%; min-height: 44px; max-height: 140px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text); padding: 11px 13px; }
+    .composer textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .primary, .secondary, .danger { border-radius: 8px; border: 1px solid var(--border); padding: 9px 12px; color: var(--text); background: var(--surface2); }
+    .primary { background: var(--accent); border-color: var(--accent); }
+    .primary:hover { background: var(--accent-strong); }
+    .danger { color: #fecaca; border-color: #7f1d1d; background: #3a1717; }
+    .message { max-width: 820px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); padding: 12px 14px; white-space: pre-wrap; }
+    .message.user { align-self: flex-end; background: #4c1d95; border-color: #7c3aed; }
+    .message.error { color: #fecaca; border-color: var(--failed); }
+    .rag-view { height: calc(100vh - 64px); display: grid; grid-template-rows: auto auto 1fr auto; min-height: 0; }
+    .rag-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .multi-select { position: relative; }
+    .select-trigger { min-width: 260px; justify-content: space-between; display: flex; }
+    .select-menu { display: none; position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: 320px; max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 12px 28px rgba(0,0,0,.35); padding: 6px; }
+    .select-menu.open { display: block; }
+    .rag-option { display: grid; grid-template-columns: 18px 1fr 28px; align-items: center; gap: 8px; border-radius: 6px; padding: 8px; }
+    .rag-option.selected { background: #2a2140; border: 1px solid var(--accent); }
+    .trash-mini { border: 0; background: transparent; color: #fca5a5; padding: 4px; }
+    .details { display: none; border-bottom: 1px solid var(--border); background: var(--surface); padding: 14px 16px; max-height: 38vh; overflow-y: auto; }
+    .details.open { display: block; }
+    .details-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; background: var(--surface2); }
+    .detail-doc { display: grid; grid-template-columns: 18px 1fr auto auto 28px; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+    .status-ready { color: var(--ready); }
+    .status-queued, .status-processing { color: var(--pending); }
+    .status-failed { color: var(--failed); }
+    .rag-messages { min-height: 0; overflow-y: auto; padding: 24px; }
+    .empty-copy { color: var(--muted); }
+    .modal-backdrop { display: none; position: fixed; z-index: 50; inset: 0; background: rgba(5, 7, 12, .72); align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(720px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 14px 16px; }
+    .icon-button { border: 0; background: transparent; color: var(--muted); font-size: 22px; }
+    .modal-body { padding: 16px; display: grid; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .field label { color: var(--muted); font-size: 13px; }
+    .field input, .field textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text); padding: 10px; }
+    .field textarea { min-height: 72px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); }
+    .dropzone { border: 1px dashed var(--border); border-radius: 8px; padding: 18px; text-align: center; color: var(--muted); background: #131620; }
+    .dropzone.dragging { border-color: var(--accent); background: #241a3a; }
+    .file-list { display: grid; gap: 6px; }
+    .file-row { display: flex; justify-content: space-between; gap: 8px; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: var(--muted); font-size: 13px; }
+    .progress-wrap { display: none; gap: 8px; }
+    .progress-wrap.open { display: grid; }
+    .progress-track { height: 10px; border-radius: 999px; background: var(--surface2); overflow: hidden; }
+    .progress-bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); padding: 12px 16px; }
+    .confirm-row { display: flex; gap: 6px; align-items: center; padding: 6px 0; }
+    .global-error { color: #fecaca; }
+    @media (max-width: 900px) {
+      .chat-layout { grid-template-columns: 150px minmax(0, 1fr); }
+      .detail-doc { grid-template-columns: 18px 1fr auto 28px; }
+    }
+    @media (max-width: 600px) {
+      .header { padding: 0 10px; gap: 8px; }
+      .brand { font-size: 14px; }
+      .header-status { display: none; }
+      .chat-layout { grid-template-columns: 1fr; height: calc(100vh - 64px); }
+      .sidebar { display: none; }
+      .rag-toolbar { flex-wrap: wrap; }
+      .select-trigger { min-width: 180px; }
+      .select-menu { width: min(320px, calc(100vw - 32px)); }
+      .messages, .rag-messages { padding: 14px; }
+      .composer { padding: 10px; }
+      .detail-doc { grid-template-columns: 18px 1fr auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">CHATLAB</div>
+    <nav class="tabs" aria-label="Selector principal">
+      <button id="tab-chats" class="tab active" type="button">Chats</button>
+      <button id="tab-rag" class="tab" type="button">RAG</button>
+    </nav>
+    <button id="new-chat" class="secondary" type="button" disabled>Nuevo chat</button>
+    <div id="header-status" class="header-status">Nuevo chat</div>
+  </header>
+
+  <main id="chats-view" class="view">
+    <div class="chat-layout">
+      <aside class="sidebar">
+        <button id="clear-history" class="secondary" type="button" disabled>＋ Nuevo chat</button>
+        <input id="chat-search" class="search-input" type="search" placeholder="Buscar chats" aria-label="Buscar chats" />
+        <div class="sidebar-title">Conversaciones</div>
+        <div id="chat-list" class="chat-list">
+          <div class="chat-row active"><span>Nuevo chat</span><button type="button" aria-label="Editar">✎</button><button type="button" aria-label="Eliminar">🗑</button></div>
+          <div class="chat-row"><span>Que me pu...</span><button type="button" aria-label="Editar">✎</button><button type="button" aria-label="Eliminar">🗑</button></div>
+          <div class="chat-row"><span>Hola</span><button type="button" aria-label="Editar">✎</button><button type="button" aria-label="Eliminar">🗑</button></div>
+        </div>
+        <div id="kb-list" hidden></div>
+      </aside>
+      <section class="chat-main">
+        <div id="chat-messages" class="messages"></div>
+        <form id="chat-composer" class="composer">
+          <textarea id="chat-input" aria-label="Mensaje" placeholder="Escribe tu consulta..." rows="1"></textarea>
+          <button id="chat-send" class="primary" type="submit" disabled>Enviar</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <main id="rag-view" class="view" hidden>
+    <div class="rag-view">
+      <div class="rag-toolbar">
+        <div class="multi-select">
+          <button id="rag-select-trigger" class="secondary select-trigger" type="button">RAG <span id="rag-selection-count">0 seleccionados</span></button>
+          <div id="rag-select-menu" class="select-menu"></div>
+        </div>
+        <button id="details-button" class="secondary" type="button" disabled>Detalles</button>
+        <button id="create-rag-button" class="primary" type="button">Crear RAG</button>
+      </div>
+      <section id="details-panel" class="details" aria-label="Detalles RAG"></section>
+      <div id="rag-messages" class="rag-messages">
+        <div class="empty-copy">Selecciona o crea un RAG para comenzar.</div>
+      </div>
+      <form id="rag-composer" class="composer">
+        <textarea id="rag-input" aria-label="Mensaje RAG" placeholder="Escribe tu consulta..." rows="1"></textarea>
+        <button id="rag-send" class="primary" type="submit" disabled>Enviar</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<div id="create-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <strong id="modal-title">Crear RAG</strong>
+      <button id="modal-x" class="icon-button" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <form id="create-form">
+      <div class="modal-body">
+        <div class="field"><label for="rag-name">Nombre *</label><input id="rag-name" required /></div>
+        <div class="field"><label for="rag-description">Descripción *</label><textarea id="rag-description" required></textarea></div>
+        <div class="field"><label for="rag-prompt">Prompt *</label><textarea id="rag-prompt" required></textarea></div>
+        <div class="field">
+          <label>Documentos *</label>
+          <div id="dropzone" class="dropzone" tabindex="0">
+            Arrastra archivos aquí o <button id="file-button" class="secondary" type="button">Seleccionar archivos</button>
+            <input id="rag-files" type="file" multiple accept=".pdf,.txt,.docx,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+          </div>
+          <div id="file-list" class="file-list"></div>
+        </div>
+        <div id="create-error" class="global-error" role="alert"></div>
+        <div id="progress-wrap" class="progress-wrap">
+          <div><strong id="progress-label">Subida</strong> <span id="progress-percent">0%</span></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="create-submit" class="primary" type="submit">Crear RAG</button>
+        <button id="create-cancel" class="secondary" type="button">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const CHAT_API = "http://localhost:8000";
+  const RAG_API = "http://localhost:8010";
+  const RAG_STORAGE_KEY = "chatlab-rags-v1";
+  const UPLOAD_LIMITS = { maxFiles: 10, maxFileBytes: 25 * 1024 * 1024, maxBatchBytes: 50 * 1024 * 1024 };
+  const SUPPORTED_EXTENSIONS = [".pdf", ".txt", ".docx"];
+
+  const RagHttp = {
+    async request(path, options = {}) {
+      const response = await fetch(`${RAG_API}${path}`, options);
+      if (response.status === 204) return null;
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (body.error && body.error.message) throw new Error(body.error.message);
+        throw new Error(`Error HTTP ${response.status}`);
+      }
+      return body;
+    },
+    listDocuments() {
+      return this.request("/api/rag/documents");
+    },
+    getDocument(id) {
+      return this.request(`/api/rag/documents/${encodeURIComponent(id)}`);
+    },
+    deleteDocument(id) {
+      return this.request(`/api/rag/documents/${encodeURIComponent(id)}`, { method: "DELETE" });
+    },
+    upload(files, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        const form = new FormData();
+        for (const file of files) form.append("files", file, file.name);
+        xhr.open("POST", `${RAG_API}/api/rag/documents`);
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 50));
+        };
+        xhr.onload = () => {
+          let body = {};
+          try { body = JSON.parse(xhr.responseText); } catch {}
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(body);
+            return;
+          }
+          if (body.error && body.error.message) {
+            reject(new Error(body.error.message));
+            return;
+          }
+          reject(new Error(`Error HTTP ${xhr.status}`));
+        };
+        xhr.onerror = () => reject(new Error("No se pudo conectar con el servidor."));
+        xhr.onabort = () => reject(new DOMException("Cancelado", "AbortError"));
+        state.uploadXHR = xhr;
+        xhr.send(form);
+      });
+    }
+  };
+
+  let state = {
+    view: "chats",
+    rags: loadRags(),
+    selectedIds: new Set(),
+    detailsOpen: false,
+    files: [],
+    uploadXHR: null,
+    uploadIds: [],
+    uploadComplete: false,
+    modalSubmitted: false,
+    pollTimer: null,
+    documentStatuses: new Map(),
+    chatHistory: [],
+    chatLoading: false,
+    selectedKbs: new Set()
+  };
+
+  function loadRags() {
+    try {
+      const value = JSON.parse(localStorage.getItem(RAG_STORAGE_KEY) || "[]");
+      if (Array.isArray(value)) return value;
+    } catch {}
+    return [];
+  }
+
+  function saveRags() {
+    localStorage.setItem(RAG_STORAGE_KEY, JSON.stringify(state.rags));
+  }
+
+  function esc(value) {
+    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KiB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
+  }
+
+  function setView(view) {
+    state.view = view;
+    document.getElementById("chats-view").hidden = view !== "chats";
+    document.getElementById("rag-view").hidden = view !== "rag";
+    document.getElementById("tab-chats").classList.toggle("active", view === "chats");
+    document.getElementById("tab-rag").classList.toggle("active", view === "rag");
+    if (view === "rag") {
+      document.getElementById("header-status").textContent = "Nuevo chat";
+      renderRagMenu();
+      startDocumentPolling();
+    } else {
+      document.getElementById("header-status").textContent = "Nuevo chat";
+      stopDocumentPolling();
+    }
+  }
+
+  document.getElementById("tab-chats").addEventListener("click", () => setView("chats"));
+  document.getElementById("tab-rag").addEventListener("click", () => setView("rag"));
+
+  function closeDetails() {
+    state.detailsOpen = false;
+    document.getElementById("details-panel").classList.remove("open");
+  }
+
+  function renderRagMenu() {
+    const menu = document.getElementById("rag-select-menu");
+    menu.innerHTML = "";
+    if (state.rags.length === 0) {
+      menu.innerHTML = '<div class="empty-copy" style="padding:8px">No hay RAG creados</div>';
+    }
+    for (const rag of state.rags) {
+      const selected = state.selectedIds.has(rag.id);
+      const row = document.createElement("div");
+      row.className = `rag-option${selected ? " selected" : ""}`;
+      row.innerHTML = `
+        <input type="checkbox" ${selected ? "checked" : ""} aria-label="Seleccionar ${esc(rag.name)}" />
+        <span>${esc(rag.name)}</span>
+        <button class="trash-mini" type="button" aria-label="Eliminar RAG ${esc(rag.name)}">🗑</button>`;
+      const checkbox = row.querySelector("input");
+      checkbox.addEventListener("change", () => toggleRagSelection(rag.id, checkbox.checked));
+      row.querySelector(".trash-mini").addEventListener("click", (event) => {
+        event.stopPropagation();
+        confirmRagDelete(rag);
+      });
+      menu.appendChild(row);
+    }
+    const count = state.selectedIds.size;
+    document.getElementById("rag-selection-count").textContent = `${count} seleccionado${count === 1 ? "" : "s"}`;
+    document.getElementById("details-button").disabled = count === 0;
+  }
+
+  function toggleRagSelection(id, checked) {
+    if (checked) state.selectedIds.add(id);
+    if (!checked) state.selectedIds.delete(id);
+    closeDetails();
+    renderRagMenu();
+  }
+
+  document.getElementById("rag-select-trigger").addEventListener("click", () => {
+    document.getElementById("rag-select-menu").classList.toggle("open");
+  });
+
+  document.getElementById("details-button").addEventListener("click", () => {
+    if (state.selectedIds.size === 0) return;
+    state.detailsOpen = !state.detailsOpen;
+    const panel = document.getElementById("details-panel");
+    panel.classList.toggle("open", state.detailsOpen);
+    if (state.detailsOpen) renderDetails();
+  });
+
+  async function renderDetails() {
+    const panel = document.getElementById("details-panel");
+    panel.innerHTML = "";
+    for (const rag of state.rags) {
+      if (!state.selectedIds.has(rag.id)) continue;
+      const card = document.createElement("article");
+      card.className = "details-card";
+      card.innerHTML = `<h3>${esc(rag.name)}</h3><p><strong>Descripción:</strong> ${esc(rag.description)}</p><p><strong>Prompt:</strong> ${esc(rag.prompt)}</p><div class="rag-documents"></div>`;
+      const docs = card.querySelector(".rag-documents");
+      for (const documentId of rag.documentIds || []) {
+        const row = document.createElement("div");
+        row.className = "detail-doc";
+        row.dataset.documentId = documentId;
+        row.innerHTML = `<span>Cargando…</span>`;
+        docs.appendChild(row);
+        try {
+          const document = await RagHttp.getDocument(documentId);
+          renderDocumentRow(row, rag, document);
+        } catch (error) {
+          row.innerHTML = `<span class="status-failed">Error: ${esc(error.message)}</span>`;
+        }
+      }
+      panel.appendChild(card);
+    }
+  }
+
+  function renderDocumentRow(row, rag, document) {
+    const statusClass = `status-${document.status}`;
+    let statusText = document.status;
+    if (document.status === "queued" || document.status === "processing") {
+      statusText = `${document.status} ${document.status === "processing" ? "75%" : "50%"}`;
+    }
+    if (document.status === "failed") statusText = `failed · ${document.error || "Error"}`;
+    const selected = (rag.selectedDocumentIds || []).includes(document.id);
+    row.innerHTML = `
+      <input type="checkbox" ${selected ? "checked" : ""} ${document.status !== "ready" ? "disabled" : ""} aria-label="Seleccionar documento ${esc(document.name)}" />
+      <span>${esc(document.name)}</span>
+      <span>${formatBytes(document.size_bytes)} · ${document.fragment_count} fragmentos</span>
+      <span class="${statusClass}">${esc(statusText)}</span>
+      <button class="trash-mini" type="button" aria-label="Eliminar documento ${esc(document.name)}">🗑</button>`;
+    const checkbox = row.querySelector("input");
+    checkbox.addEventListener("change", () => {
+      const set = new Set(rag.selectedDocumentIds || []);
+      if (checkbox.checked) set.add(document.id);
+      if (!checkbox.checked) set.delete(document.id);
+      rag.selectedDocumentIds = Array.from(set);
+      saveRags();
+    });
+    row.querySelector(".trash-mini").addEventListener("click", () => confirmDocumentDelete(rag, document));
+  }
+
+  function confirmRagDelete(rag) {
+    const menu = document.getElementById("rag-select-menu");
+    const row = Array.from(menu.querySelectorAll(".rag-option")).find((item) => item.textContent.includes(rag.name));
+    if (!row) return;
+    row.querySelector(".trash-mini").remove();
+    row.insertAdjacentHTML("beforeend", '<span class="confirm-row"><button type="button" class="danger rag-confirm">Eliminar</button><button type="button" class="secondary rag-cancel">Cancelar</button></span>');
+    row.querySelector(".rag-confirm").addEventListener("click", () => deleteRag(rag));
+    row.querySelector(".rag-cancel").addEventListener("click", renderRagMenu);
+  }
+
+  async function deleteRag(rag) {
+    const errors = [];
+    for (const documentId of rag.documentIds || []) {
+      try { await RagHttp.deleteDocument(documentId); } catch (error) { errors.push(error.message); }
+    }
+    if (errors.length > 0) {
+      alert(errors[0]);
+      renderRagMenu();
+      return;
+    }
+    state.rags = state.rags.filter((item) => item.id !== rag.id);
+    state.selectedIds.delete(rag.id);
+    for (const documentId of rag.documentIds || []) state.documentStatuses.delete(documentId);
+    saveRags();
+    closeDetails();
+    renderRagMenu();
+  }
+
+  async function deleteDocumentFromRag(rag, document) {
+    try {
+      await RagHttp.deleteDocument(document.id);
+    } catch (error) {
+      alert(error.message);
+      return;
+    }
+    rag.documentIds = (rag.documentIds || []).filter((id) => id !== document.id);
+    rag.selectedDocumentIds = (rag.selectedDocumentIds || []).filter((id) => id !== document.id);
+    state.documentStatuses.delete(document.id);
+    saveRags();
+    if (state.detailsOpen) renderDetails();
+  }
+
+  function confirmDocumentDelete(rag, document) {
+    const panel = document.getElementById("details-panel");
+    const row = Array.from(panel.querySelectorAll(".detail-doc")).find((item) => item.dataset.documentId === document.id);
+    if (!row) return;
+    const old = row.innerHTML;
+    row.innerHTML = `<span>Eliminar ${esc(document.name)}?</span><span class="confirm-row"><button type="button" class="danger doc-confirm">Eliminar</button><button type="button" class="secondary doc-cancel">Cancelar</button></span>`;
+    row.querySelector(".doc-confirm").addEventListener("click", () => deleteDocumentFromRag(rag, document));
+    row.querySelector(".doc-cancel").addEventListener("click", () => { row.innerHTML = old; renderDetails(); });
+  }
+
+  const modal = document.getElementById("create-modal");
+  document.getElementById("create-rag-button").addEventListener("click", openModal);
+  document.getElementById("modal-x").addEventListener("click", closeModalWithDelete);
+  document.getElementById("create-cancel").addEventListener("click", cancelModal);
+
+  function openModal() {
+    modal.classList.add("open");
+    state.uploadComplete = false;
+    state.modalSubmitted = false;
+    state.uploadIds = [];
+    document.getElementById("create-error").textContent = "";
+    document.getElementById("progress-wrap").classList.remove("open");
+    document.getElementById("rag-name").focus();
+  }
+
+  async function closeModalWithDelete() {
+    if (state.modalSubmitted && state.uploadIds.length > 0) {
+      for (const id of state.uploadIds) {
+        try { await RagHttp.deleteDocument(id); } catch (error) { alert(error.message); }
+      }
+      const uploadedIds = new Set(state.uploadIds);
+      state.rags = state.rags.filter((rag) => {
+        const ownsUpload = (rag.documentIds || []).some((id) => uploadedIds.has(id));
+        return !ownsUpload;
+      });
+      saveRags();
+      renderRagMenu();
+    }
+    if (state.uploadXHR) state.uploadXHR.abort();
+    closeModal();
+  }
+
+  function cancelModal() {
+    if (state.uploadXHR) state.uploadXHR.abort();
+    closeModal();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    state.uploadXHR = null;
+    state.modalSubmitted = false;
+    state.uploadComplete = false;
+    state.uploadIds = [];
+    state.files = [];
+    document.getElementById("create-form").reset();
+    renderFileList();
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      const ragCancel = document.querySelector(".rag-cancel");
+      if (ragCancel) {
+        event.preventDefault();
+        renderRagMenu();
+        return;
+      }
+      const docCancel = document.querySelector(".doc-cancel");
+      if (docCancel) {
+        event.preventDefault();
+        renderDetails();
+        return;
+      }
+    }
+    if (event.key === "Escape" && modal.classList.contains("open")) {
+      event.preventDefault();
+      closeModalWithDelete();
+    }
+  });
+
+  const fileInput = document.getElementById("rag-files");
+  document.getElementById("file-button").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", () => addFiles(fileInput.files));
+
+  const dropzone = document.getElementById("dropzone");
+  for (const eventName of ["dragenter", "dragover"]) {
+    dropzone.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      dropzone.classList.add("dragging");
+    });
+  }
+  for (const eventName of ["dragleave", "drop"]) {
+    dropzone.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      dropzone.classList.remove("dragging");
+    });
+  }
+  dropzone.addEventListener("drop", (event) => addFiles(event.dataTransfer.files));
+
+  function addFiles(fileList) {
+    const incoming = Array.from(fileList);
+    const combined = state.files.concat(incoming);
+    document.getElementById("create-error").textContent = "";
+    if (combined.length > UPLOAD_LIMITS.maxFiles) {
+      document.getElementById("create-error").textContent = "Máximo 10 archivos.";
+      return;
+    }
+    let batchBytes = 0;
+    for (const file of combined) {
+      const lowerName = file.name.toLowerCase();
+      const supported = SUPPORTED_EXTENSIONS.some((extension) => lowerName.endsWith(extension));
+      if (!supported) {
+        document.getElementById("create-error").textContent = "Solo se aceptan archivos PDF, TXT o DOCX.";
+        return;
+      }
+      if (file.size > UPLOAD_LIMITS.maxFileBytes) {
+        document.getElementById("create-error").textContent = "Cada archivo debe pesar como máximo 25 MiB.";
+        return;
+      }
+      batchBytes += file.size;
+    }
+    if (batchBytes > UPLOAD_LIMITS.maxBatchBytes) {
+      document.getElementById("create-error").textContent = "El lote debe pesar como máximo 50 MiB.";
+      return;
+    }
+    state.files = combined;
+    renderFileList();
+  }
+
+  function renderFileList() {
+    document.getElementById("file-list").innerHTML = state.files.map((file) => `
+      <div class="file-row"><span>${esc(file.name)}</span><span>${formatBytes(file.size)}</span></div>`).join("");
+  }
+
+  document.getElementById("create-form").addEventListener("submit", submitCreate);
+
+  async function submitCreate(event) {
+    event.preventDefault();
+    const name = document.getElementById("rag-name").value.trim();
+    const description = document.getElementById("rag-description").value.trim();
+    const prompt = document.getElementById("rag-prompt").value.trim();
+    const error = document.getElementById("create-error");
+    error.textContent = "";
+    if (!name || !description || !prompt) {
+      error.textContent = "Nombre, descripción y prompt son obligatorios.";
+      return;
+    }
+    if (state.files.length === 0) {
+      error.textContent = "Debe seleccionar al menos un documento.";
+      return;
+    }
+
+    state.modalSubmitted = true;
+    document.getElementById("progress-wrap").classList.add("open");
+    document.getElementById("create-submit").disabled = true;
+    document.getElementById("create-cancel").disabled = false;
+    document.getElementById("progress-label").textContent = "Subida";
+    setProgress(0);
+
+    try {
+      const response = await RagHttp.upload(state.files, (percent) => setProgress(percent));
+      state.uploadIds = (response.documents || []).map((document) => document.id);
+      const rag = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        name,
+        description,
+        prompt,
+        documentIds: state.uploadIds,
+        selectedDocumentIds: []
+      };
+      state.rags.push(rag);
+      saveRags();
+      renderRagMenu();
+      setProgress(50);
+      document.getElementById("progress-label").textContent = "Procesamiento";
+      await pollCreatedDocuments(rag);
+    } catch (uploadError) {
+      if (uploadError.name === "AbortError") {
+        closeModal();
+        return;
+      }
+      error.textContent = uploadError.message;
+      document.getElementById("create-submit").disabled = false;
+      state.modalSubmitted = false;
+    }
+  }
+
+  function setProgress(percent) {
+    document.getElementById("progress-percent").textContent = `${percent}%`;
+    document.getElementById("progress-bar").style.width = `${percent}%`;
+  }
+
+  async function pollCreatedDocuments(rag) {
+    let pending = true;
+    while (pending && modal.classList.contains("open")) {
+      pending = false;
+      let allReady = true;
+      let hasFailed = false;
+      for (const id of rag.documentIds) {
+        try {
+          const document = await RagHttp.getDocument(id);
+          state.documentStatuses.set(id, document.status);
+          if (document.status === "queued") setProgress(50);
+          if (document.status === "processing") setProgress(75);
+          if (document.status === "ready") {
+            setProgress(100);
+            rag.selectedDocumentIds = rag.selectedDocumentIds || [];
+            if (!rag.selectedDocumentIds.includes(id)) rag.selectedDocumentIds.push(id);
+          }
+          if (document.status === "failed") {
+            hasFailed = true;
+            document.getElementById("create-error").textContent = document.error || "El documento falló.";
+            allReady = false;
+          }
+          if (document.status === "queued" || document.status === "processing") {
+            pending = true;
+            allReady = false;
+          }
+        } catch (pollError) {
+          document.getElementById("create-error").textContent = pollError.message;
+          return;
+        }
+      }
+      saveRags();
+      if (hasFailed || allReady) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        closeModal();
+        startDocumentPolling();
+        return;
+      }
+      if (pending) await new Promise((resolve) => setTimeout(resolve, 800));
+    }
+  }
+
+  function getPendingDocumentIds() {
+    const ids = new Set();
+    for (const rag of state.rags) {
+      for (const id of rag.documentIds || []) {
+        const status = state.documentStatuses.get(id);
+        if (status === "queued" || status === "processing" || status === undefined) ids.add(id);
+      }
+    }
+    return Array.from(ids);
+  }
+
+  function startDocumentPolling() {
+    stopDocumentPolling();
+    if (state.view !== "rag") return;
+    state.pollTimer = setInterval(pollPendingDocuments, 800);
+  }
+
+  function stopDocumentPolling() {
+    if (state.pollTimer) clearInterval(state.pollTimer);
+    state.pollTimer = null;
+  }
+
+  async function pollPendingDocuments() {
+    if (state.view !== "rag") {
+      stopDocumentPolling();
+      return;
+    }
+    const ids = getPendingDocumentIds();
+    let pendingFound = false;
+    for (const id of ids) {
+      try {
+        const document = await RagHttp.getDocument(id);
+        state.documentStatuses.set(id, document.status);
+        if (document.status === "queued" || document.status === "processing") pendingFound = true;
+        if (document.status === "ready" || document.status === "failed") {
+          if (document.status === "ready") {
+            for (const rag of state.rags) {
+              if ((rag.documentIds || []).includes(id)) {
+                rag.selectedDocumentIds = rag.selectedDocumentIds || [];
+                if (!rag.selectedDocumentIds.includes(id)) rag.selectedDocumentIds.push(id);
+              }
+            }
+            saveRags();
+          }
+          if (state.detailsOpen) renderDetails();
+        }
+      } catch (error) {
+        stopDocumentPolling();
+        const panel = document.getElementById("details-panel");
+        if (panel.classList.contains("open")) panel.insertAdjacentHTML("afterbegin", `<div class="global-error">${esc(error.message)}</div>`);
+        return;
+      }
+    }
+    if (!pendingFound) stopDocumentPolling();
+  }
+
+  async function loadChats() {
+    try {
+      const response = await fetch(`${CHAT_API}/api/kbs`);
+      if (!response.ok) throw new Error();
+      const kbs = await response.json();
+      renderKbs(kbs);
+    } catch {
+      document.getElementById("kb-list").innerHTML = '<div class="empty-copy">No se pudo cargar la lista de bases.</div>';
+    }
+  }
+
+  function renderKbs(kbs) {
+    const container = document.getElementById("kb-list");
+    container.innerHTML = "";
+    for (const kb of kbs) {
+      const label = document.createElement("label");
+      label.style.display = "block";
+      label.style.margin = "6px 0";
+      label.innerHTML = `<input type="checkbox" value="${esc(kb.id)}" /> ${esc(kb.name)}`;
+      const checkbox = label.querySelector("input");
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) state.selectedKbs.add(kb.id);
+        if (!checkbox.checked) state.selectedKbs.delete(kb.id);
+      });
+      container.appendChild(label);
+    }
+  }
+
+  document.getElementById("clear-history").addEventListener("click", () => {
+    state.chatHistory = [];
+    document.getElementById("chat-messages").innerHTML = "";
+  });
+
+  document.getElementById("chat-search").addEventListener("input", (event) => {
+    const query = event.target.value.trim().toLowerCase();
+    for (const row of document.querySelectorAll("#chat-list .chat-row")) {
+      row.hidden = !row.textContent.toLowerCase().includes(query);
+    }
+  });
+
+  document.getElementById("chat-input").addEventListener("input", (event) => {
+    document.getElementById("chat-send").disabled = event.target.value.trim().length === 0;
+  });
+
+  document.getElementById("chat-composer").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (state.chatLoading) return;
+    const input = document.getElementById("chat-input");
+    const question = input.value.trim();
+    if (!question) return;
+    state.chatLoading = true;
+    document.getElementById("chat-send").disabled = true;
+    input.value = "";
+    appendChatMessage("user", question);
+    state.chatHistory.push({ role: "user", content: question });
+    try {
+      const response = await fetch(`${CHAT_API}/api/query`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query: question,
+          kb_ids: Array.from(state.selectedKbs),
+          effort_mode: "normal",
+          chat_history: state.chatHistory.slice(-10)
+        })
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.detail || `Error HTTP ${response.status}`);
+      appendChatMessage("assistant", body.answer || "");
+      state.chatHistory.push({ role: "assistant", content: body.answer || "" });
+    } catch (error) {
+      appendChatMessage("error", error.message);
+      state.chatHistory.pop();
+    } finally {
+      state.chatLoading = false;
+      document.getElementById("chat-send").disabled = false;
+      input.focus();
+    }
+  });
+
+  function appendChatMessage(role, text) {
+    const messages = document.getElementById("chat-messages");
+    const item = document.createElement("div");
+    item.className = `message ${role}`;
+    item.textContent = text;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  document.getElementById("chat-input").addEventListener("input", function () {
+    this.style.height = "44px";
+    this.style.height = `${Math.min(this.scrollHeight, 140)}px`;
+  });
+  document.getElementById("chat-input").addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      document.getElementById("chat-composer").requestSubmit();
+    }
+  });
+
+  loadChats();
+  renderRagMenu();
+</script>
+</body>
+</html>

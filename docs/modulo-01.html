@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG-LAB | Módulo 1</title>
+    <meta
+      name="description"
+      content="Módulo 1 del curso RAG-LAB: GitHub, Miniconda, PyCharm, Python básico y programación asistida por agentes."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="course-header">
+      <div class="course-header-inner">
+        <a class="course-brand" href="./index.html" aria-label="RAG-LAB, ir a bienvenida">
+          <img src="./images/brand/datalab-header.png" alt="Laboratorio de Anal&#237;tica de Datos, Sede Bogot&#225;" />
+        </a>
+        <nav class="course-top-nav" aria-label="Navegaci&#243;n principal">
+          <a href="./index.html">Bienvenida</a>
+          <a href="./modulo-01.html" aria-current="page">M&#243;dulo 1</a>
+          <a href="./modulo-etica.html">&#201;tica</a>
+          <a href="./modulo-02.html">M&#243;dulo 2</a>
+          <a href="./modulo-03.html">M&#243;dulo 3</a>
+        </nav>
+      </div>
+    </header>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <p class="eyebrow">RAG-LAB</p>
+        <h1>Módulo 1</h1>
+        <p class="sidebar-copy">
+          Nivelación técnica para estudiantes sin experiencia previa en programación.
+        </p>
+        <details class="nav-disclosure" open>
+          <summary>Contenido del módulo</summary>
+          <nav class="side-nav" id="course-nav" role="tablist" aria-label="Secciones del módulo">
+          <div class="nav-group" role="group" aria-label="Conoce el módulo">
+            <p class="nav-group-title">Conoce el módulo</p>
+            <a href="#vision" role="tab" aria-selected="true" aria-controls="vision">Visión general</a>
+            <a href="#resultados" role="tab" aria-selected="false" aria-controls="resultados" tabindex="-1">Resultados</a>
+            <a href="#agenda" role="tab" aria-selected="false" aria-controls="agenda" tabindex="-1">Agenda de 8 horas</a>
+            <a href="#herramientas" role="tab" aria-selected="false" aria-controls="herramientas" tabindex="-1">Herramientas</a>
+          </div>
+          <div class="nav-group" role="group" aria-label="Ruta paso a paso">
+            <p class="nav-group-title">Ruta paso a paso</p>
+            <a href="#github" role="tab" aria-selected="false" aria-controls="github" tabindex="-1"><span class="nav-number">01</span>GitHub y Git</a>
+            <a href="#fork" role="tab" aria-selected="false" aria-controls="fork" tabindex="-1"><span class="nav-number">02</span>Fork del curso</a>
+            <a href="#miniconda" role="tab" aria-selected="false" aria-controls="miniconda" tabindex="-1"><span class="nav-number">03</span>Miniconda</a>
+            <a href="#pycharm" role="tab" aria-selected="false" aria-controls="pycharm" tabindex="-1"><span class="nav-number">04</span>PyCharm y proyecto</a>
+            <a href="#python" role="tab" aria-selected="false" aria-controls="python" tabindex="-1"><span class="nav-number">05</span>Python básico</a>
+            <a href="#practica" role="tab" aria-selected="false" aria-controls="practica" tabindex="-1"><span class="nav-number">06</span>Práctica integradora</a>
+            <a href="#openrouter" role="tab" aria-selected="false" aria-controls="openrouter" tabindex="-1"><span class="nav-number">07</span>OpenRouter y API de modelos</a>
+            <a href="#kiro" role="tab" aria-selected="false" aria-controls="kiro" tabindex="-1"><span class="nav-number">08</span>Kiro, agente de IA</a>
+            <a href="#ai-options" role="tab" aria-selected="false" aria-controls="ai-options" tabindex="-1"><span class="nav-number">09</span>Agentes y modelos de IA</a>
+            <a href="#kiro-practice" role="tab" aria-selected="false" aria-controls="kiro-practice" tabindex="-1"><span class="nav-number">10</span>Programar con agentes de IA</a>
+            <a href="#proyecto-final" role="tab" aria-selected="false" aria-controls="proyecto-final" tabindex="-1"><span class="nav-number">11</span>Proyecto final: datos y tablero</a>
+          </div>
+          <div class="nav-group" role="group" aria-label="Cierre y consulta">
+            <p class="nav-group-title">Cierre y consulta</p>
+            <a href="#errores" role="tab" aria-selected="false" aria-controls="errores" tabindex="-1">Ayuda con problemas</a>
+            <a href="#checklist" role="tab" aria-selected="false" aria-controls="checklist" tabindex="-1">Checklist de cierre</a>
+          </div>
+          </nav>
+        </details>
+      </aside>
+
+      <main class="content">
+        <section class="hero" id="vision">
+          <p class="hero-tag">Diseño de agentes de I.A. RAG-LAB</p>
+          <h2>Python esencial y programación con agentes antes de entrar a RAG.</h2>
+          <p class="hero-copy">
+            Primero pondrás a punto tu entorno y aprenderás lo esencial de Python. Luego usarás un
+            agente para convertir una necesidad en un cambio de código. Revisarás lo que proponga,
+            ejecutarás el programa y comprobarás que el resultado sea el esperado antes de guardar
+            los cambios con Git.
+          </p>
+          <div class="hero-cards">
+            <article class="hero-card hero-card--duration">
+              <div class="hero-card-heading">
+                <span class="hero-card-number" aria-hidden="true">01</span>
+                <span class="hero-card-label">Duración</span>
+              </div>
+              <strong>2 sesiones</strong>
+              <p>Una ruta práctica paso a paso</p>
+            </article>
+            <article class="hero-card hero-card--python">
+              <div class="hero-card-heading">
+                <span class="hero-card-number" aria-hidden="true">02</span>
+                <span class="hero-card-label">Aprende</span>
+              </div>
+              <strong>Python + PyCharm</strong>
+              <p>Entender, editar y ejecutar código</p>
+            </article>
+            <article class="hero-card hero-card--agent">
+              <div class="hero-card-heading">
+                <span class="hero-card-number" aria-hidden="true">03</span>
+                <span class="hero-card-label">Pr&aacute;ctica</span>
+              </div>
+              <strong>Kiro + validación</strong>
+              <p>Pedir, revisar y probar cada cambio</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="resultados" class="panel">
+          <p class="section-kicker">Resultados del módulo</p>
+          <h3>Al terminar, podrás llevar una idea hasta un cambio comprobado.</h3>
+          <p class="results-intro">
+            Prepara tu espacio de trabajo, entiende el código que ejecutas y usa un agente para
+            avanzar con confianza.
+          </p>
+          <div class="result-grid">
+            <article class="result-card result-card--setup">
+              <div class="result-card-heading">
+                <span class="result-number" aria-hidden="true">01</span>
+                <span class="result-label">Tu entorno</span>
+              </div>
+              <h4>Listo para trabajar</h4>
+              <ul class="result-list">
+                <li>Configurar GitHub e instalar Git, Miniconda y PyCharm.</li>
+                <li>Crear tu fork y abrirlo en el computador.</li>
+                <li>Crear el entorno `RAGLAB` y elegirlo en PyCharm.</li>
+                <li>Guardar tus avances en GitHub.</li>
+              </ul>
+            </article>
+            <article class="result-card result-card--python">
+              <div class="result-card-heading">
+                <span class="result-number" aria-hidden="true">02</span>
+                <span class="result-label">Python esencial</span>
+              </div>
+              <h4>Código que puedes entender</h4>
+              <ul class="result-list">
+                <li>Ejecutar scripts desde PyCharm.</li>
+                <li>Leer y modificar ejemplos sencillos.</li>
+                <li>Reconocer variables, condiciones, ciclos y funciones.</li>
+              </ul>
+            </article>
+            <article class="result-card result-card--agent">
+              <div class="result-card-heading">
+                <span class="result-number" aria-hidden="true">03</span>
+                <span class="result-label">Programación con Kiro</span>
+              </div>
+              <h4>Cambios que puedes validar</h4>
+              <ul class="result-list">
+                <li>Explicar un requerimiento y cómo reconocer que quedó bien.</li>
+                <li>Conectar Kiro con PyCharm y escoger un modelo disponible.</li>
+                <li>Revisar el plan y el código que propone el agente.</li>
+                <li>Ejecutar el programa y comprobar el resultado.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="result-flow">
+            <div class="result-flow-copy">
+              <span>El ciclo que practicarás</span>
+              <small>Tú decides si el cambio está listo para guardar.</small>
+            </div>
+            <div class="result-flow-steps" aria-label="Describir, revisar, ejecutar, validar y guardar">
+              <span>Describir</span><b aria-hidden="true">→</b>
+              <span>Revisar</span><b aria-hidden="true">→</b>
+              <span>Ejecutar</span><b aria-hidden="true">→</b>
+              <span>Validar</span><b aria-hidden="true">→</b>
+              <span>Guardar</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="herramientas" class="panel">
+          <p class="section-kicker">Herramientas base</p>
+          <h3>Las herramientas que usarás, conectadas en un solo flujo</h3>
+          <p class="tool-intro">Cada una cumple una parte del trabajo: escribir código, organizar el proyecto y convertir ideas en cambios que puedas probar.</p>
+          <div class="tool-grid">
+            <article class="tool-card tool-card--code">
+              <div class="tool-card-heading"><span>01</span><p>Aprende y ejecuta</p></div>
+              <div class="tool-brand-row">
+                <div class="tool-brand"><span class="tool-icon-frame"><img src="./images/tool-icons/python.svg" alt="" /></span><span>Python</span></div>
+                <div class="tool-brand"><span class="tool-icon-frame"><img src="./images/tool-icons/anaconda.svg" alt="" /></span><span>Miniconda</span></div>
+              </div>
+              <h4>Tu base para programar</h4>
+              <p>Python es el lenguaje de los ejercicios. Miniconda prepara el entorno `RAGLAB` y organiza sus paquetes.</p>
+              <div class="tool-flow-hint"><span>Escribir</span><b aria-hidden="true">→</b><span>Ejecutar</span></div>
+            </article>
+            <article class="tool-card tool-card--project">
+              <div class="tool-card-heading"><span>02</span><p>Organiza tu proyecto</p></div>
+              <div class="tool-brand-row">
+                <div class="tool-brand"><span class="tool-icon-frame"><img src="./images/tool-icons/git.svg" alt="" /></span><span>Git</span></div>
+                <div class="tool-brand"><span class="tool-icon-frame"><img src="./images/tool-icons/github.svg" alt="" /></span><span>GitHub</span></div>
+                <div class="tool-brand"><span class="tool-icon-frame"><img src="./images/tool-icons/pycharm.svg" alt="" /></span><span>PyCharm</span></div>
+              </div>
+              <h4>Tu espacio de trabajo</h4>
+              <p>Git registra los cambios; GitHub guarda tu fork; PyCharm te permite abrir, modificar y ejecutar el proyecto.</p>
+              <div class="tool-flow-hint"><span>Versionar</span><b aria-hidden="true">→</b><span>Compartir</span></div>
+            </article>
+            <article class="tool-card tool-card--agent">
+              <div class="tool-card-heading"><span>03</span><p>Avanza con un agente</p></div>
+              <div class="tool-brand-row">
+                <div class="tool-brand"><span class="tool-icon-frame tool-icon-frame--kiro"><img src="./images/tool-icons/kiro.svg" alt="" /></span><span>Kiro</span></div>
+              </div>
+              <h4>De la idea al cambio</h4>
+              <p>Kiro te ayuda a convertir un requerimiento en código dentro de PyCharm. Tú revisas el plan y el diff, ejecutas el programa y validas el resultado.</p>
+              <div class="tool-flow-hint"><span>Pedir</span><b aria-hidden="true">→</b><span>Revisar</span><b aria-hidden="true">→</b><span>Validar</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="agenda" class="panel">
+          <p class="section-kicker">Plan sugerido</p>
+          <h3>Del entorno listo a programar con apoyo de un agente</h3>
+          <p class="agenda-intro">
+            En la primera sesi&oacute;n preparas tus herramientas, configuras el proyecto y ejecutas
+            tus primeros ejercicios de Python. En las primeras dos horas de la segunda haces una
+            llamada breve a un modelo con OpenRouter, instalas y exploras agentes, practicas con un
+            cambio de c&oacute;digo y lo compartes en GitHub. Las dos
+            horas finales corresponden al paso 11: crear y publicar un tablero de datos.
+          </p>
+          <div class="agenda-grid">
+            <article class="agenda-card agenda-card--setup">
+              <header class="agenda-card-header">
+                <span class="agenda-session-number" aria-hidden="true">01</span>
+                <div>
+                  <span class="agenda-card-kicker">Sesi&oacute;n 1</span>
+                  <h4>Prepara tu espacio y ejecuta Python</h4>
+                </div>
+              </header>
+              <ol class="agenda-steps">
+                <li><span>01</span><div><strong>Conoce las herramientas</strong><p>Presentaci&oacute;n del curso y del flujo de trabajo.</p></div></li>
+                <li><span>02</span><div><strong>Abre tu espacio en GitHub</strong><p>Crea tu cuenta y prepara el repositorio personal.</p></div></li>
+                <li><span>03</span><div><strong>Instala Git</strong><p>Configura tu identidad y verifica que funcione.</p></div></li>
+                <li><span>04</span><div><strong>Crea tu fork</strong><p>Haz tu copia del repositorio del curso.</p></div></li>
+                <li><span>05</span><div><strong>Instala Miniconda</strong><p>Deja listo el gestor del entorno de Python.</p></div></li>
+                <li><span>06</span><div><strong>Abre el proyecto en PyCharm</strong><p>Conecta PyCharm con GitHub y descarga tu fork.</p></div></li>
+                <li><span>07</span><div><strong>Crea y activa el entorno</strong><p>Prepara <code>RAGLAB</code> con Conda y selecci&oacute;nalo como int&eacute;rprete.</p></div></li>
+                <li><span>08</span><div><strong>Ejecuta los ejercicios de Python</strong><p>Practica variables, condiciones, ciclos y funciones; corre los archivos desde PyCharm o la terminal.</p></div></li>
+              </ol>
+              <div class="agenda-outcome"><span>Al cierre</span><strong>Proyecto configurado y ejercicios de Python ejecutados</strong></div>
+            </article>
+
+            <article class="agenda-card agenda-card--code">
+              <header class="agenda-card-header">
+                <span class="agenda-session-number" aria-hidden="true">02</span>
+                <div>
+                  <span class="agenda-card-kicker">Sesi&oacute;n 2</span>
+                  <h4>Mejora el proyecto con un agente</h4>
+                </div>
+              </header>
+              <ol class="agenda-steps">
+                <li><span>01</span><div><strong>Prueba una llamada con OpenRouter</strong><p>Ejecuta el ejemplo de Python como preparaci&oacute;n para usar APIs de modelos m&aacute;s adelante.</p></div></li>
+                <li><span>02</span><div><strong>Explora agentes y modelos</strong><p>Elige Kiro u otra opci&oacute;n disponible en AI Chat.</p></div></li>
+                <li><span>03</span><div><strong>Plantea una mejora con Kiro</strong><p>Describe una necesidad concreta del proyecto y pide un cambio acotado.</p></div></li>
+                <li><span>04</span><div><strong>Revisa el diff</strong><p>Comprueba qu&eacute; archivos cambiaron y deja solo lo que quieras guardar.</p></div></li>
+                <li><span>05</span><div><strong>Ejecuta y valida</strong><p>Corre el programa desde PyCharm o la terminal y verifica el resultado.</p></div></li>
+                <li><span>06</span><div><strong>Guarda un commit</strong><p>Hazlo desde PyCharm o p&iacute;dele al agente que lo prepare despu&eacute;s de revisar los archivos.</p></div></li>
+                <li><span>07</span><div><strong>Sube el cambio a GitHub</strong><p>Env&iacute;a el commit de la rama <code>DEV</code> con Push.</p></div></li>
+              </ol>
+              <div class="agenda-outcome"><span>Al cierre</span><strong>Un cambio revisado, validado y compartido en GitHub</strong></div>
+            </article>
+          </div>
+          <div class="agenda-capstone" aria-label="Distribuci&oacute;n de las dos horas finales">
+            <div class="agenda-capstone-heading"><span class="timeline-label">Sesi&oacute;n 2 &middot; &uacute;ltimas 2 horas</span><strong>Paso 11: de los datos a un tablero publicado</strong></div>
+            <ol>
+              <li><span>15 min</span><strong>Prepara las herramientas y elige un agente</strong></li>
+              <li><span>30 min</span><strong>Construye el ejemplo de COVID-19 con el grupo</strong></li>
+              <li><span>60 min</span><strong>Crea y publica tu proyecto individual</strong></li>
+              <li><span>15 min</span><strong>Muestra tu enlace y un hallazgo</strong></li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="github" class="panel github-panel">
+          <p class="section-kicker">Paso 1 · prepara tu espacio de trabajo</p>
+          <h3>Tu proyecto, con historial y respaldo</h3>
+          <p class="github-intro">
+            En este curso usaremos <strong>Git</strong> para guardar el historial de cambios del
+            proyecto en el computador y <strong>GitHub</strong> para almacenar una copia en línea
+            del repositorio. Esto permite que cada estudiante tenga respaldo, control de versiones
+            y un espacio claro donde entregar sus avances.
+          </p>
+          <div class="resource-grid github-tools-grid">
+            <button type="button" class="github-tool-card github-tool-card--git github-tool-button" data-open-git-visual aria-haspopup="dialog" aria-controls="git-workflow-dialog" aria-label="Abrir diagrama visual de ramas y versiones de Git">
+              <div class="github-tool-heading">
+                <span class="github-tool-icon"><img src="./images/tool-icons/git.svg" alt="" /></span>
+                <div><span class="github-tool-label">En tu computador</span><h4>Git</h4></div>
+              </div>
+              <p>
+                Registra los cambios del proyecto y permite crear versiones del trabajo a medida
+                que avanza el curso.
+              </p>
+              <span class="github-tool-action">Ver diagrama de ramas <span aria-hidden="true">↗</span></span>
+            </button>
+            <article class="github-tool-card github-tool-card--github">
+              <div class="github-tool-heading">
+                <span class="github-tool-icon"><img src="./images/tool-icons/github.svg" alt="" /></span>
+                <div><span class="github-tool-label">En línea</span><h4>GitHub</h4></div>
+              </div>
+              <p>
+                Guarda el repositorio en línea, aloja el fork personal y permite sincronizar los
+                cambios del estudiante.
+              </p>
+            </article>
+          </div>
+          <div class="github-setup">
+            <div class="github-setup-heading"><span>Tu ruta de inicio</span><span>4 pasos</span></div>
+            <ol class="steps github-steps">
+              <li><span class="github-step-number">01</span><span>Crea tu cuenta en <a href="https://github.com" target="_blank" rel="noreferrer">github.com</a>.</span></li>
+              <li><span class="github-step-number">02</span><span>Confirma tu correo y completa tu perfil básico.</span></li>
+              <li><span class="github-step-number">03</span><span>Instala Git desde <a href="https://git-scm.com/downloads" target="_blank" rel="noreferrer">git-scm.com/downloads</a>.</span></li>
+              <li><span class="github-step-number">04</span><span>Abre una terminal y configura tu nombre y correo.</span></li>
+            </ol>
+          </div>
+          <div class="note-box github-location">
+            <span class="github-location-icon" aria-hidden="true">⌘</span>
+            <p><strong>¿Dónde ocurre cada parte?</strong> Crea la cuenta en el navegador y ejecuta los comandos en una terminal de tu computador: <strong>PowerShell</strong> o <strong>Git Bash</strong> en Windows, o <strong>Terminal</strong> en macOS y Linux.</p>
+          </div>
+          <div class="git-setup-guide">
+            <div class="git-setup-guide-heading">
+              <div><span class="command-eyebrow">En tu terminal</span><h4>Configura y comprueba Git paso a paso</h4></div>
+              <span class="git-setup-guide-time">4 comandos</span>
+            </div>
+            <p class="git-setup-guide-intro">Ejecuta cada comando por separado. Antes de guardar nombre y correo, reemplaza los ejemplos por tus datos reales.</p>
+            <div class="git-command-item git-command-item--check" data-copy-scope>
+              <span class="git-command-number">01</span>
+              <div class="git-command-copy"><strong>Comprueba que Git quedó instalado</strong><p>Si aparece un número de versión, la instalación terminó correctamente.</p><pre><code>git --version</code></pre></div>
+              <button class="copy-button" data-copy>Copiar</button>
+            </div>
+            <div class="git-command-item" data-copy-scope>
+              <span class="git-command-number">02</span>
+              <div class="git-command-copy"><strong>Configura el nombre que aparecerá en tus cambios</strong><p>Reemplaza <code>Tu Nombre</code> antes de ejecutar.</p><pre><code>git config --global user.name "Tu Nombre"</code></pre></div>
+              <button class="copy-button" data-copy>Copiar</button>
+            </div>
+            <div class="git-command-item" data-copy-scope>
+              <span class="git-command-number">03</span>
+              <div class="git-command-copy"><strong>Configura tu correo</strong><p>Usa el correo asociado a tu cuenta de GitHub.</p><pre><code>git config --global user.email "tu-correo@ejemplo.com"</code></pre></div>
+              <button class="copy-button" data-copy>Copiar</button>
+            </div>
+            <div class="git-command-item" data-copy-scope>
+              <span class="git-command-number">04</span>
+              <div class="git-command-copy"><strong>Define la rama inicial para repositorios nuevos</strong><p>Este ajuste solo aplica a repositorios que crees desde cero. En el proyecto del curso trabajarás en la rama <code>DEV</code>.</p><pre><code>git config --global init.defaultBranch main</code></pre></div>
+              <button class="copy-button" data-copy>Copiar</button>
+            </div>
+            <div class="git-command-validation">
+              <div class="git-validation-heading"><span aria-hidden="true">✓</span><div><strong>Validación final</strong><p>Ejecuta estas dos consultas y confirma que aparezcan tu nombre y correo correctos.</p></div></div>
+              <div class="git-validation-commands">
+                <div class="git-command-item" data-copy-scope><div class="git-command-copy"><span>Nombre configurado</span><pre><code>git config --global --get user.name</code></pre></div><button class="copy-button" data-copy>Copiar</button></div>
+                <div class="git-command-item" data-copy-scope><div class="git-command-copy"><span>Correo configurado</span><pre><code>git config --global --get user.email</code></pre></div><button class="copy-button" data-copy>Copiar</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <dialog id="git-workflow-dialog" class="git-workflow-dialog" aria-labelledby="git-workflow-title">
+          <div class="git-dialog-header">
+            <div><p class="section-kicker">Git en una imagen</p><h2 id="git-workflow-title">Cómo se organizan los cambios</h2></div>
+            <button type="button" class="git-dialog-close" data-close-git-visual aria-label="Cerrar diagrama">×</button>
+          </div>
+          <figure class="git-workflow-figure">
+            <img src="./images/git-branch-workflow.png" alt="Diagrama de ramas de Git con líneas para Master, Hotfix, Release, Develop y Feature. Los círculos representan commits, y las conexiones muestran cómo se integran los cambios entre ramas." />
+            <figcaption>Un ejemplo de flujo de trabajo con ramas paralelas y versiones etiquetadas.</figcaption>
+          </figure>
+          <div class="git-diagram-notes">
+            <div><span class="git-diagram-dot"></span><p><strong>Cada línea</strong> representa una rama donde se puede trabajar en paralelo.</p></div>
+            <div><span class="git-diagram-dot git-diagram-dot--merge"></span><p><strong>Cada círculo</strong> representa un commit: un punto guardado en el historial.</p></div>
+            <div><span class="git-diagram-tag">v1.0</span><p><strong>Las etiquetas</strong> marcan versiones listas para identificar o compartir.</p></div>
+          </div>
+          <p class="git-diagram-context">El dibujo presenta un ejemplo general con varias ramas. En este curso trabajarás sobre tu fork y usarás la rama <code>DEV</code>.</p>
+          <a class="git-diagram-source" href="https://noetzold.tech/wp-content/uploads/2022/12/pasted-image-0.png" target="_blank" rel="noreferrer">Ver imagen original en noetzold.tech ↗</a>
+        </dialog>
+
+        <section id="fork" class="panel fork-panel">
+          <p class="section-kicker">Paso 2 · crea tu copia personal</p>
+          <h3>Prepara tu repositorio para trabajar</h3>
+          <p class="fork-intro">
+            Un <strong>fork</strong> es una copia del repositorio original dentro de la cuenta de
+            GitHub del estudiante. Sirve para que cada persona trabaje sobre su propia versión del
+            proyecto sin afectar directamente el repositorio del curso.
+          </p>
+          <a class="fork-repository-link" href="https://github.com/DataLab-UNAL/RAGLAB" target="_blank" rel="noreferrer">
+            <span class="fork-github-icon"><img src="./images/tool-icons/github.svg" alt="" /></span>
+            <span><small>Repositorio original del curso</small><strong>RAGLAB <span aria-hidden="true">↗</span></strong><span class="fork-repository-url">github.com/DataLab-UNAL/RAGLAB</span></span>
+            <span class="fork-open-label">Abrir repositorio</span>
+          </a>
+          <div class="fork-route">
+            <div class="fork-route-heading"><strong>Tu ruta para crear el fork</strong><span>4 pasos</span></div>
+            <ol class="fork-steps">
+              <li><span>01</span><strong>Abre el repositorio del curso</strong></li>
+              <li><span>02</span><strong>Haz clic en <em>Fork</em></strong></li>
+              <li><span>03</span><strong>Confirma que se creó en tu cuenta</strong></li>
+              <li><span>04</span><strong>Verifica que el nombre sea <code>RAGLAB</code></strong></li>
+            </ol>
+          </div>
+          <div class="fork-screenshots">
+            <figure class="image-card fork-image-card">
+              <div class="fork-image-heading"><span>01</span><strong>Encuentra el botón Fork</strong></div>
+              <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar captura: ubicación del botón Fork en GitHub">
+                <img src="./images/fork_view.png" alt="Vista de GitHub mostrando el botón Fork en el repositorio RAGLAB." />
+                <span aria-hidden="true">Ampliar imagen ⤢</span>
+              </button>
+              <figcaption>Está en la parte superior derecha del repositorio.</figcaption>
+              <div class="fork-definition">
+                <span>En pocas palabras</span>
+                <p>Un <strong>fork</strong> es una copia del repositorio que queda en tu cuenta de GitHub. Puedes trabajar y probar cambios ahí sin modificar el original del curso.</p>
+              </div>
+            </figure>
+            <figure class="image-card fork-image-card">
+              <div class="fork-image-heading"><span>02</span><strong>Revisa las opciones antes de crear</strong></div>
+              <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar captura: opciones para crear el fork">
+                <img src="./images/fork_steps.png" alt="Pantalla de GitHub para crear un fork. El nombre del repositorio es RAGLAB y la opción Copy the main branch only debe quedar desmarcada." />
+                <span aria-hidden="true">Ampliar imagen ⤢</span>
+              </button>
+              <figcaption>Mantén el nombre <strong>RAGLAB</strong> y deja desmarcada la opción <strong>Copy the main branch only</strong> para copiar el repositorio completo.</figcaption>
+            </figure>
+          </div>
+          <div class="note-box github-location fork-location">
+            <span class="github-location-icon" aria-hidden="true">↗</span>
+            <p><strong>Este paso se hace en el navegador.</strong> La copia del proyecto a tu computador se hará después, desde PyCharm.</p>
+          </div>
+        </section>
+
+        <dialog id="course-image-dialog" class="course-image-dialog" aria-labelledby="course-image-dialog-title">
+          <div class="course-image-dialog-header">
+            <h2 id="course-image-dialog-title" data-course-image-title>Captura ampliada</h2>
+            <button type="button" class="git-dialog-close" data-close-course-image aria-label="Cerrar imagen ampliada">×</button>
+          </div>
+          <img class="course-image-dialog-preview" data-course-image-preview alt="" />
+          <p class="course-image-dialog-caption" data-course-image-caption></p>
+        </dialog>
+
+        <section id="miniconda" class="panel miniconda-panel">
+          <p class="section-kicker">Paso 3 · prepara Python y sus dependencias</p>
+          <h3>Instala Miniconda y comprueba que funciona</h3>
+          <p>
+            Python es el lenguaje de programación base del curso. <strong>Miniconda</strong> nos
+            ayuda a gestionar la instalación de Python y las dependencias del proyecto de una forma
+            más ordenada y estable.
+          </p>
+          <p>
+            Para este curso tiene sentido usar Miniconda porque facilita la configuración del grupo,
+            reduce problemas de dependencias y hace más estable el trabajo con librerías pesadas.
+          </p>
+          <div class="resource-grid miniconda-info-grid">
+            <article class="miniconda-info-card miniconda-download-card">
+              <div class="miniconda-info-heading"><span class="miniconda-info-icon"><img src="./images/tool-icons/anaconda.svg" alt="" /></span><div><span>Instalación</span><h4>Descarga oficial</h4></div></div>
+              <a
+                class="miniconda-download-link"
+                href="https://www.anaconda.com/download/success?reg=skipped-miniconda"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Instalador de Miniconda <span aria-hidden="true">↗</span>
+              </a>
+              <p class="hint">
+                Cada estudiante debe descargar la versión de su sistema operativo e instalarla.
+              </p>
+            </article>
+            <article class="miniconda-info-card miniconda-goal-card">
+              <div class="miniconda-info-heading"><span class="miniconda-goal-icon" aria-hidden="true">✓</span><div><span>Meta de este paso</span><h4>Miniconda listo</h4></div></div>
+              <p>Dejar Miniconda instalado y funcionando para gestionar Python y preparar el entorno del proyecto más adelante.</p>
+            </article>
+          </div>
+          <aside class="miniconda-architecture-guide">
+            <span class="miniconda-architecture-icon" aria-hidden="true">i</span>
+            <div class="miniconda-architecture-content">
+              <strong>¿Usas Windows? Elige según el procesador</strong>
+              <div class="miniconda-architecture-options">
+                <span><b>x86_64</b> · la opción habitual para Intel y AMD</span>
+                <span><b>Arm64</b> · para equipos ARM, como algunos con Snapdragon</span>
+              </div>
+              <small>¿No sabes cuál tienes? Revisa Configuración → Sistema → Acerca de → Tipo de sistema.</small>
+            </div>
+          </aside>
+
+          <aside class="miniconda-path-warning">
+            <div class="miniconda-path-warning-copy">
+              <span class="miniconda-path-warning-label">Importante · Windows</span>
+              <h4>Usa Anaconda Prompt para ejecutar Conda</h4>
+              <p>El instalador desaconseja agregar Miniconda al <code>PATH</code> del sistema porque puede entrar en conflicto con otras aplicaciones y versiones de Python.</p>
+              <p>Deja esa casilla desmarcada. Para que <code>conda</code> esté disponible, abre <strong>Anaconda Prompt</strong> desde el menú Inicio; no hace falta modificar el <code>PATH</code> global.</p>
+            </div>
+            <figure class="miniconda-path-warning-image">
+              <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar imagen: opción PATH en el instalador de Miniconda">
+                <img src="./images/miniconda-path-option.svg" alt="Opciones avanzadas de instalación de Miniconda para Windows, con la casilla para agregar Miniconda al PATH y su advertencia visible." />
+                <span aria-hidden="true">Ampliar imagen ⤢</span>
+              </button>
+            </figure>
+          </aside>
+
+          <div class="miniconda-check-section">
+            <div class="miniconda-check-heading"><div><span>Comprobación rápida</span><h4>Verifica la instalación</h4></div><p>Selecciona tu sistema operativo</p></div>
+          <div class="os-switcher miniconda-os-switcher" data-tabs>
+            <div class="tab-buttons">
+              <button class="active" data-tab-target="conda-windows">Windows</button>
+              <button data-tab-target="conda-maclinux">macOS / Linux</button>
+            </div>
+            <div class="tab-panels">
+              <div class="tab-panel active" data-tab-panel="conda-windows">
+                <div class="miniconda-terminal-note"><strong>Abre Anaconda Prompt</strong><span>o una terminal donde <code>conda</code> ya esté disponible.</span></div>
+                <div class="miniconda-version-checks"><div data-copy-scope><div class="miniconda-version-check-heading"><span>Conda</span><button class="copy-button" data-copy>Copiar</button></div><code>conda --version</code></div><div data-copy-scope><div class="miniconda-version-check-heading"><span>Python</span><button class="copy-button" data-copy>Copiar</button></div><code>python --version</code></div></div>
+                <figure class="image-card miniconda-proof-card">
+                  <img
+                    src="./images/conda.png"
+                    alt="Consola mostrando Miniconda funcionando y el indicador base en el prompt."
+                  />
+                  <figcaption>
+                    Si ves <strong>(base)</strong> al inicio de la terminal, significa que estás en
+                    el ambiente base que instala Conda por defecto. En este paso eso es normal.
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="tab-panel" data-tab-panel="conda-maclinux">
+                <div class="miniconda-terminal-note"><strong>Abre Terminal</strong><span>la aplicación de terminal de tu sistema.</span></div>
+                <div class="miniconda-version-checks"><div data-copy-scope><div class="miniconda-version-check-heading"><span>Conda</span><button class="copy-button" data-copy>Copiar</button></div><code>conda --version</code></div><div data-copy-scope><div class="miniconda-version-check-heading"><span>Python</span><button class="copy-button" data-copy>Copiar</button></div><code>python --version</code></div></div>
+                <figure class="image-card miniconda-proof-card">
+                  <img
+                    src="./images/conda.png"
+                    alt="Consola mostrando Miniconda funcionando y el indicador base en el prompt."
+                  />
+                  <figcaption>
+                    Si ves <strong>(base)</strong> al inicio de la terminal, significa que Conda
+                    activó su ambiente base. Eso solo indica que Miniconda está funcionando.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="miniconda-terms-card">
+            <div class="miniconda-terms-icon" aria-hidden="true">!</div>
+            <div class="miniconda-terms-content">
+              <span class="miniconda-terms-eyebrow">Requisito final de este paso</span>
+              <h4>Lee y acepta los términos de Anaconda</h4>
+              <p>Antes de crear el entorno <code>RAGLAB</code>, revisa los términos de los canales de Anaconda. Este comando registra tu aceptación para los canales que la requieran; ejecútalo solo si estás de acuerdo.</p>
+              <div class="miniconda-terms-command" data-copy-scope>
+                <code>conda tos accept</code>
+                <button class="copy-button" data-copy>Copiar comando</button>
+              </div>
+              <small>Si todavía no has revisado los términos, no ejecutes el comando aún.</small>
+            </div>
+          </div>
+        </section>
+
+        <section id="pycharm" class="panel pycharm-panel">
+          <p class="section-kicker">Paso 4 · conecta tu entorno de trabajo</p>
+          <h3>Trae tu proyecto a PyCharm y déjalo listo para ejecutar</h3>
+          <p class="pycharm-intro">Conecta tu cuenta de GitHub, descarga tu fork y configura el entorno <code>RAGLAB</code> para trabajar desde PyCharm.</p>
+          <div class="resource-grid pycharm-overview-grid">
+            <article class="pycharm-overview-card pycharm-download-card">
+              <div class="pycharm-overview-heading"><span class="pycharm-overview-icon"><img src="./images/tool-icons/pycharm.svg" alt="" /></span><div><span>Entorno de desarrollo</span><h4>Instala PyCharm</h4></div></div>
+              <a
+                class="pycharm-download-link"
+                href="https://www.jetbrains.com/pycharm/download/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                PyCharm Community <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+            <article class="pycharm-overview-card pycharm-goal-card">
+              <div class="pycharm-overview-heading"><span class="pycharm-goal-icon" aria-hidden="true">✓</span><div><span>Al terminar</span><h4>Proyecto listo para ejecutar</h4></div></div>
+              <p>Tu fork estará en el computador y PyCharm usará el entorno <code>RAGLAB</code> del proyecto.</p>
+            </article>
+          </div>
+
+          <div class="pycharm-route">
+          <div class="pycharm-route-heading"><div><span>Ruta guiada</span><h4>De tu cuenta de GitHub al proyecto en ejecución</h4></div><span>4 etapas</span></div>
+          <div class="timeline pycharm-timeline">
+            <article class="pycharm-step-card pycharm-github-step">
+              <span class="timeline-label">Subpaso 1</span>
+              <h4>Conectar PyCharm con GitHub</h4>
+              <div class="pycharm-login-screenshots" aria-label="Pasos para conectar PyCharm con GitHub">
+                <figure class="image-card pycharm-image-card pycharm-login-image-card">
+                  <div class="pycharm-image-heading"><span>01</span><strong>Abre los ajustes de GitHub</strong></div>
+                  <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: abrir Version Control en los ajustes de PyCharm">
+                    <img src="./images/pycharm-open-github-settings.svg" alt="Ilustración de PyCharm con el menú File abierto y Version Control seleccionado en Settings." />
+                    <span aria-hidden="true">Ampliar imagen ⤢</span>
+                  </button>
+                  <figcaption><code>1 File → 2 Settings → 3 Version Control → 4 GitHub</code>.</figcaption>
+                </figure>
+                <figure class="image-card pycharm-image-card pycharm-login-image-card">
+                  <div class="pycharm-image-heading"><span>02</span><strong>Inicia sesión con GitHub</strong></div>
+                  <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: opción Log In via GitHub en PyCharm">
+                    <img src="./images/pycharm-add-github-account.svg" alt="Ilustración de los ajustes de PyCharm en Version Control, GitHub, con el menú Log In via GitHub abierto." />
+                    <span aria-hidden="true">Ampliar imagen ⤢</span>
+                  </button>
+                  <figcaption><code>5 + → 6 Log In via GitHub</code>. Después, inicia sesión en el navegador y autoriza a JetBrains.</figcaption>
+                </figure>
+              </div>
+            </article>
+            <article class="pycharm-step-card pycharm-fork-step">
+              <span class="timeline-label">Subpaso 2</span>
+              <h4>Descargar tu fork al computador</h4>
+              <div class="pycharm-fork-guide">
+                <figure class="image-card pycharm-image-card pycharm-repo-image-card">
+                  <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: abrir Clone Repository y elegir GitHub en PyCharm">
+                    <img src="./images/pycharm-clone-github.svg" alt="Pantalla de bienvenida de PyCharm con Clone Repository y GitHub marcados como pasos 1 y 2." />
+                    <span aria-hidden="true">Ampliar imagen ⤢</span>
+                  </button>
+                  <figcaption><strong>1.</strong> Abre <code>Clone Repository</code> y elige <strong>2. GitHub</strong>. Luego selecciona tu fork y clónalo.</figcaption>
+                </figure>
+                <figure class="image-card pycharm-image-card pycharm-repo-image-card">
+                  <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: cambiar a la rama DEV en PyCharm">
+                    <img src="./images/pycharm-checkout-dev.svg" alt="Selector de ramas de PyCharm con la opción Checkout resaltada para cambiar a la rama DEV." />
+                    <span aria-hidden="true">Ampliar imagen ⤢</span>
+                  </button>
+                  <figcaption><strong>3.</strong> Selecciona <code>origin/DEV</code> y elige <code>Checkout</code> para cambiar a la rama <code>DEV</code>.</figcaption>
+                </figure>
+              </div>
+            </article>
+            <article class="pycharm-step-card pycharm-environment-step">
+              <span class="timeline-label">Subpaso 3</span>
+              <h4>Crear el entorno del proyecto</h4>
+              <div class="pycharm-step-horizontal">
+                <div class="pycharm-terminal-guide pycharm-step-instructions">
+                  <strong>Abre una terminal en la carpeta que contiene <code>RAGLAB.yml</code>.</strong>
+                  <span>Si <code>conda</code> no se reconoce, abre Anaconda Prompt y ubícate en esa misma carpeta.</span>
+                </div>
+                <div class="command-block pycharm-environment-block">
+                  <div class="command-head">
+                    <div><span class="command-eyebrow">Terminal del proyecto</span><h4>Crea y valida el entorno</h4></div>
+                    <button class="copy-button" data-copy>Copiar</button>
+                  </div>
+                  <pre><code>conda env create -f RAGLAB.yml
+conda activate RAGLAB
+python --version
+pip list</code></pre>
+                </div>
+                <div class="pycharm-terminal-screenshots" aria-label="Ruta para abrir una terminal en la carpeta del proyecto">
+                  <figure class="image-card pycharm-image-card pycharm-terminal-image">
+                    <div class="pycharm-image-heading"><span>01</span><strong>Abre la carpeta en el Explorador</strong></div>
+                    <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: abrir la carpeta RAGLAB en el Explorador desde PyCharm">
+                      <img src="./images/pycharm-open-project-folder.svg" alt="Menú de PyCharm con RAGLAB marcado como paso 1, Open In como paso 2 y Explorer como paso 3." />
+                      <span aria-hidden="true">Ampliar imagen ⤢</span>
+                    </button>
+                    <figcaption><strong>1.</strong> Clic derecho en <code>RAGLAB</code> · <strong>2.</strong> <code>Open In</code> · <strong>3.</strong> <code>Explorer</code>.</figcaption>
+                  </figure>
+                  <figure class="image-card pycharm-image-card pycharm-terminal-image">
+                    <div class="pycharm-image-heading"><span>02</span><strong>Abre la terminal en esa carpeta</strong></div>
+                    <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: abrir Open in Terminal desde el Explorador de Windows">
+                      <img src="./images/pycharm-project-terminal.svg" alt="Explorador de archivos dentro de la carpeta del proyecto; el paso 4 indica dónde hacer clic derecho y el paso 5 resalta Open in Terminal." />
+                      <span aria-hidden="true">Ampliar imagen ⤢</span>
+                    </button>
+                    <figcaption><strong>4.</strong> Clic derecho en un espacio vacío · <strong>5.</strong> <code>Open in Terminal</code>.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+            <article class="pycharm-step-card pycharm-interpreter-step">
+              <span class="timeline-label">Subpaso 4</span>
+              <h4>Seleccionar el int&eacute;rprete en PyCharm</h4>
+              <div class="pycharm-interpreter-layout">
+                <p class="pycharm-interpreter-note">Agrega el entorno Conda existente <code>RAGLAB</code> como int&eacute;rprete del proyecto. Al terminar, comprueba que PyCharm lo muestre como int&eacute;rprete activo.</p>
+                <div class="pycharm-interpreter-screenshots" aria-label="Pasos para seleccionar el entorno Conda RAGLAB en PyCharm">
+                  <figure class="image-card pycharm-image-card pycharm-interpreter-image">
+                    <div class="pycharm-image-heading"><span>01</span><strong>A&ntilde;ade un int&eacute;rprete local</strong></div>
+                    <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar gu&iacute;a visual: abrir Add Local Interpreter en PyCharm">
+                      <img src="./images/pycharm-interpreter-add-local.svg" alt="Selector No interpreter marcado como paso 1, Add New Interpreter como paso 2 y Add Local Interpreter como paso 3 en PyCharm." />
+                      <span aria-hidden="true">Ampliar imagen</span>
+                    </button>
+                    <figcaption><strong>1.</strong> Haz clic en <code>&lt;No interpreter&gt;</code> · <strong>2.</strong> <code>Add New Interpreter</code> · <strong>3.</strong> <code>Add Local Interpreter</code>.</figcaption>
+                  </figure>
+                  <figure class="image-card pycharm-image-card pycharm-interpreter-image">
+                    <div class="pycharm-image-heading"><span>02</span><strong>Selecciona el entorno existente</strong></div>
+                    <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar gu&iacute;a visual: seleccionar el entorno Conda RAGLAB">
+                      <img src="./images/pycharm-interpreter-select-existing.svg" alt="Ventana Add Python Interpreter de PyCharm con Select existing y RAGLAB elegidos y el bot&oacute;n OK marcado como paso 5." />
+                      <span aria-hidden="true">Ampliar imagen</span>
+                    </button>
+                    <figcaption><strong>4.</strong> Elige <code>Select existing</code>, <code>Conda</code> y <code>RAGLAB</code> · <strong>5.</strong> Pulsa <code>OK</code>.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+          </div>
+          </div>
+        </section>
+
+        <section id="python" class="panel python-panel">
+          <p class="section-kicker">Paso 5</p>
+          <h3>Python básico que se necesita para continuar el curso</h3>
+          <div class="concept-grid python-concept-grid">
+            <button type="button" class="python-concept-card" data-open-course-image data-image-title="Variables y tipos" data-image-caption="Una variable guarda un valor; su tipo indica si es texto, número, booleano o una colección." aria-label="Abrir explicación visual de variables y tipos">
+              <span class="python-concept-copy"><span class="python-topic-heading"><span>01</span><strong>Variables y tipos</strong></span><span class="python-concept-description">Guarda texto, números, valores booleanos y listas.</span><span class="python-card-action">Ver explicación visual <span aria-hidden="true">↗</span></span></span>
+              <img src="./images/python-variables-types.svg" alt="Ejemplos de variables y sus tipos: texto, número, booleano y lista." />
+            </button>
+            <button type="button" class="python-concept-card" data-open-course-image data-image-title="Condicionales" data-image-caption="if y elif evalúan condiciones; else define qué hacer cuando ninguna se cumple." aria-label="Abrir explicación visual de condicionales">
+              <span class="python-concept-copy"><span class="python-topic-heading"><span>02</span><strong>Condicionales</strong></span><span class="python-concept-description">Elige qué instrucciones ejecutar con <code>if</code>, <code>elif</code> y <code>else</code>.</span><span class="python-card-action">Ver explicación visual <span aria-hidden="true">↗</span></span></span>
+              <img src="./images/python-conditionals.svg" alt="Diagrama que muestra cómo una condición dirige la ejecución por la rama sí o no." />
+            </button>
+            <button type="button" class="python-concept-card" data-open-course-image data-image-title="Bucles" data-image-caption="for recorre elementos de una colección y while repite instrucciones mientras su condición sea verdadera." aria-label="Abrir explicación visual de bucles">
+              <span class="python-concept-copy"><span class="python-topic-heading"><span>03</span><strong>Bucles</strong></span><span class="python-concept-description">Repite instrucciones con <code>for</code> y <code>while</code>.</span><span class="python-card-action">Ver explicación visual <span aria-hidden="true">↗</span></span></span>
+              <img src="./images/python-loops.svg" alt="Bucle que recorre una lista y repite la misma acción para cada elemento." />
+            </button>
+            <button type="button" class="python-concept-card" data-open-course-image data-image-title="Funciones" data-image-caption="Una función agrupa instrucciones reutilizables, puede recibir datos y devolver un resultado." aria-label="Abrir explicación visual de funciones">
+              <span class="python-concept-copy"><span class="python-topic-heading"><span>04</span><strong>Funciones</strong></span><span class="python-concept-description">Agrupa lógica reutilizable con <code>def</code>, entradas y resultados.</span><span class="python-card-action">Ver explicación visual <span aria-hidden="true">↗</span></span></span>
+              <img src="./images/python-functions.svg" alt="Ejemplo de una función saludar que recibe un nombre y devuelve un saludo." />
+            </button>
+          </div>
+          <div class="python-run-guide">
+            <div class="python-run-guide-copy">
+              <span class="python-guide-eyebrow">Desde PyCharm</span>
+              <h4>Ejecuta un archivo con el mouse</h4>
+              <p>Haz clic derecho dentro del archivo abierto y selecciona <code>Run '01_hola_python'</code>.</p>
+            </div>
+            <figure class="image-card python-run-figure">
+              <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: ejecutar un archivo Python desde el editor de PyCharm">
+                <img src="./images/python-run-from-editor.svg" alt="Editor de PyCharm con el menú contextual; el paso 1 indica hacer clic derecho en el archivo y el paso 2 marca Run '01_hola_python'." />
+                <span aria-hidden="true">Ampliar imagen ⤢</span>
+              </button>
+              <figcaption><strong>1.</strong> Clic derecho en el editor · <strong>2.</strong> Elige <code>Run '01_hola_python'</code>.</figcaption>
+            </figure>
+          </div>
+          <div class="python-terminal-practice">
+            <div class="python-terminal-heading">
+              <div><span class="python-guide-eyebrow">También desde la terminal</span><h4>Ejecuta los ejercicios con comandos</h4></div>
+              <p>Abre la terminal en la carpeta del proyecto y asegúrate de tener activo el entorno <code>RAGLAB</code>.</p>
+            </div>
+            <div class="python-command-grid">
+              <div class="python-command-card" data-copy-scope>
+                <div class="python-command-card-heading"><strong><span>01</span> Hola Python</strong><button class="copy-button" data-copy>Copiar</button></div>
+                <pre><code>python modulo-01/ejercicios/01_hola_python.py</code></pre>
+              </div>
+              <div class="python-command-card" data-copy-scope>
+                <div class="python-command-card-heading"><strong><span>02</span> Variables y tipos</strong><button class="copy-button" data-copy>Copiar</button></div>
+                <pre><code>python modulo-01/ejercicios/02_variables_y_tipos.py</code></pre>
+              </div>
+              <div class="python-command-card" data-copy-scope>
+                <div class="python-command-card-heading"><strong><span>03</span> Condicionales y bucles</strong><button class="copy-button" data-copy>Copiar</button></div>
+                <pre><code>python modulo-01/ejercicios/03_condicionales_y_bucles.py</code></pre>
+              </div>
+              <div class="python-command-card" data-copy-scope>
+                <div class="python-command-card-heading"><strong><span>04</span> Funciones</strong><button class="copy-button" data-copy>Copiar</button></div>
+                <pre><code>python modulo-01/ejercicios/04_funciones.py</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="practica" class="panel commit-panel">
+          <p class="section-kicker">Paso 6 &middot; Guarda y comparte tus cambios</p>
+          <h3>Del archivo editado a un commit en GitHub</h3>
+          <p class="commit-intro">Haz un cambio peque&ntilde;o, revisa lo que Git detecta, crea un commit y sube tu trabajo desde la rama <code>DEV</code>.</p>
+
+          <div class="commit-learning-grid">
+            <article class="commit-change-card">
+              <div class="commit-card-heading"><span>01</span><div><small>Haz un cambio</small><h4>Edita y guarda un archivo Python</h4></div></div>
+              <figure class="image-card commit-change-image">
+                <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar ejemplo de un cambio en el archivo hola Python">
+                  <img src="./images/git-python-change.svg" alt="Editor de PyCharm con una nueva l&iacute;nea print de adi&oacute;s en el archivo 01_hola_python.py." />
+                  <span aria-hidden="true">Ampliar imagen</span>
+                </button>
+                <figcaption>La l&iacute;nea nueva aparece como un cambio que Git puede guardar.</figcaption>
+              </figure>
+            </article>
+
+            <article class="gitignore-card">
+              <div class="commit-card-heading"><span>02</span><div><small>Qu&eacute; conserva Git</small><h4><code>.gitignore</code> excluye archivos locales</h4></div></div>
+              <p>Evita que configuraciones personales y archivos generados se mezclen con el c&oacute;digo del curso.</p>
+              <div class="gitignore-examples">
+                <div class="gitignore-list gitignore-tracked"><strong>Se pueden guardar</strong><code>RAGLAB.yml</code><code>modulo-01/ejercicios/*.py</code><code>docs/</code></div>
+                <div class="gitignore-list gitignore-ignored"><strong>Se ignoran</strong><code>.idea/</code><code>.venv/</code><code>__pycache__/</code><code>.env</code></div>
+              </div>
+              <p class="gitignore-note">En este proyecto, <code>.idea/</code> ya est&aacute; en <code>.gitignore</code>: los ajustes locales de PyCharm no aparecer&aacute;n entre los archivos para confirmar.</p>
+            </article>
+          </div>
+
+          <div class="commit-pycharm-guide">
+            <div class="commit-definition">
+              <span class="commit-guide-eyebrow">Qu&eacute; es un commit</span>
+              <h4>Una versi&oacute;n guardada en el historial</h4>
+              <p>Un commit guarda una instant&aacute;nea de los archivos seleccionados y un mensaje que explica el cambio. Se queda en tu computador hasta que hagas <strong>Push</strong>.</p>
+            </div>
+            <figure class="image-card commit-pycharm-image">
+              <div class="commit-image-heading"><span>03</span><strong>Confirma los cambios desde PyCharm</strong></div>
+              <button type="button" class="course-image-zoom" data-open-course-image aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar panel Commit de PyCharm">
+                <img src="./images/git-commit-pycharm.svg" alt="Panel Commit de PyCharm: selecciona los archivos, escribe un mensaje y pulsa Commit; los archivos .idea est&aacute;n ignorados." />
+                <span aria-hidden="true">Ampliar imagen</span>
+              </button>
+              <figcaption>Selecciona los archivos que vas a guardar, escribe el mensaje y pulsa <code>Commit</code>. <code>Commit and Push</code> tambi&eacute;n los env&iacute;a a GitHub.</figcaption>
+            </figure>
+          </div>
+
+          <div class="commit-terminal-guide">
+            <div class="commit-terminal-heading">
+              <div><span class="commit-guide-eyebrow">La misma tarea desde la terminal</span><h4>Revisa, confirma y sube los cambios</h4></div>
+              <p>Abre la terminal en la carpeta del proyecto y comprueba que est&aacute;s en la rama <code>DEV</code>.</p>
+            </div>
+            <div class="commit-command-grid">
+              <div class="commit-command-card" data-copy-scope><div><strong><span>01</span>Revisa el estado</strong><button class="copy-button" data-copy>Copiar</button></div><pre><code>git status</code></pre></div>
+              <div class="commit-command-card" data-copy-scope><div><strong><span>02</span>Prepara los archivos</strong><button class="copy-button" data-copy>Copiar</button></div><pre><code>git add .</code></pre></div>
+              <div class="commit-command-card" data-copy-scope><div><strong><span>03</span>Crea el commit</strong><button class="copy-button" data-copy>Copiar</button></div><pre><code>git commit -m "Actualiza ejercicio de Python"</code></pre></div>
+              <div class="commit-command-card" data-copy-scope><div><strong><span>04</span>Env&iacute;a a GitHub</strong><button class="copy-button" data-copy>Copiar</button></div><pre><code>git push origin DEV</code></pre></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="openrouter" class="panel openrouter-panel">
+          <p class="section-kicker">Paso 7 &middot; OpenRouter y API de modelos</p>
+          <h3>Prueba una API de modelos que usaremos m&aacute;s adelante</h3>
+          <p class="openrouter-intro"><strong>OpenRouter es una pasarela (gateway):</strong> ofrece una API compatible con OpenAI para enviar solicitudes a modelos de distintos proveedores desde una misma conexi&oacute;n. La clave permite autenticar la solicitud y t&uacute; eliges el modelo.</p>
+          <p class="openrouter-access-link"><a href="https://openrouter.ai/" target="_blank" rel="noreferrer">Abrir OpenRouter</a> <span>Desde all&iacute; puedes crear una cuenta y entrar a <strong>Workspace &rarr; API keys</strong>.</span></p>
+          <div class="openrouter-purpose">
+            <div><span class="timeline-label">En este m&oacute;dulo</span><strong>Una llamada sencilla desde Python</strong><p>Comprueba que tu programa puede enviar una pregunta a un modelo y leer su respuesta.</p></div>
+            <div><span class="timeline-label">M&aacute;s adelante</span><strong>Una conexi&oacute;n para otras pr&aacute;cticas</strong><p>Podr&aacute;s usar la API al construir aplicaciones como un RAG.</p></div>
+          </div>
+
+          <div class="openrouter-setup-heading">
+            <span class="timeline-label">Gu&iacute;a visual</span>
+            <h4>Crea una clave, c&oacute;piala y gu&aacute;rdala localmente</h4>
+            <p>Sigue estos pasos para crear una clave de API y guardarla de forma segura.</p>
+          </div>
+          <div class="openrouter-gallery">
+            <figure class="image-card openrouter-image-card">
+              <button type="button" class="course-image-zoom" data-open-course-image data-image-title="Abre API keys" aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: abrir API keys en OpenRouter">
+                <img src="./images/openrouter-api-keys-guide.svg" alt="En Workspace, abre API keys y pulsa New key." />
+                <span aria-hidden="true">Ampliar imagen</span>
+              </button>
+              <figcaption><strong>1. Abre API keys.</strong> En tu cuenta, entra a <strong>Workspace &rarr; API keys</strong> y pulsa <strong>New key</strong>.</figcaption>
+            </figure>
+            <figure class="image-card openrouter-image-card">
+              <button type="button" class="course-image-zoom" data-open-course-image data-image-title="Configura la clave" aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: configurar la nueva clave de OpenRouter">
+                <img src="./images/openrouter-new-key-guide.svg" alt="Formulario para crear una clave con nombre RAGLAB, vencimiento y límite de gasto opcional." />
+                <span aria-hidden="true">Ampliar imagen</span>
+              </button>
+              <figcaption><strong>2. Configura la clave.</strong> Puedes ponerle <code>RAGLAB</code>, elegir su vencimiento y fijar un l&iacute;mite de gasto. Los $5 diarios de la captura son solo un ejemplo de tope, no una tarifa ni una cuota gratuita.</figcaption>
+            </figure>
+            <figure class="image-card openrouter-image-card">
+              <button type="button" class="course-image-zoom" data-open-course-image data-image-title="Copia la clave ahora" aria-haspopup="dialog" aria-controls="course-image-dialog" aria-label="Ampliar guía visual: copiar y guardar la clave de OpenRouter">
+                <img src="./images/openrouter-copy-key-guide.svg" alt="OpenRouter muestra la clave completa una sola vez y pide guardarla de forma segura." />
+                <span aria-hidden="true">Ampliar imagen</span>
+              </button>
+              <figcaption><strong>3. C&oacute;piala ahora.</strong> OpenRouter muestra la clave completa una sola vez. Gu&aacute;rdala en un lugar seguro; no la incluyas en capturas, mensajes p&uacute;blicos ni en el repositorio.</figcaption>
+            </figure>
+            <article class="image-card openrouter-env-instructions">
+              <h4><span>4</span> Guarda la clave en .env</h4>
+              <ol>
+                <li>En PyCharm, haz clic derecho en la carpeta ra&iacute;z del proyecto (donde est&aacute; <code>RAGLAB.yml</code>) y crea un archivo llamado exactamente <code>.env</code>. Si ya existe, &aacute;brelo.</li>
+                <li>Agrega esta l&iacute;nea y reemplaza el texto de ejemplo por la clave completa que copiaste:</li>
+              </ol>
+              <div class="command-block openrouter-env-code" data-copy-scope>
+                <div class="command-head"><h5>L&iacute;nea para .env</h5><button class="copy-button" data-copy>Copiar</button></div>
+                <pre><code>OPENAI_API_KEY=sk-or-v1-pega_aqui_tu_clave</code></pre>
+              </div>
+              <ol start="3">
+                <li>Guarda el archivo. No agregues comillas ni espacios alrededor de <code>=</code>.</li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="openrouter-env-note">
+            <strong>Protege tu clave.</strong>
+            <p>El ejemplo lee <code>OPENAI_API_KEY</code>; el valor es tu clave de OpenRouter. Este proyecto ya excluye <code>.env</code> mediante <code>.gitignore</code>. No lo agregues, confirmes ni subas al repositorio.</p>
+          </div>
+
+          <div class="openrouter-run-guide">
+            <div>
+              <span class="timeline-label">Ejemplo ejecutable</span>
+              <h4>Env&iacute;a una pregunta corta desde Python</h4>
+              <p>El archivo <code>modulo-01/ejercicios/05_openrouter_prueba.py</code> carga la clave desde <code>.env</code> y hace una llamada corta con las bibliotecas del entorno <code>RAGLAB</code>. Ejecuta el comando desde la carpeta ra&iacute;z. El modelo aparece como gratuito al preparar esta gu&iacute;a; los modelos y sus l&iacute;mites pueden cambiar.</p>
+            </div>
+            <div class="command-block openrouter-run-command" data-copy-scope>
+              <div class="command-head"><h4>PowerShell o Terminal</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>conda activate RAGLAB
+python modulo-01/ejercicios/05_openrouter_prueba.py</code></pre>
+            </div>
+          </div>
+          <p class="hint openrouter-free-note"><strong>Uso gratuito:</strong> el sufijo <code>:free</code> identifica la variante gratuita del modelo del ejemplo. Puede tener l&iacute;mites, saturarse o dejar de estar disponible; si pasa, revisa los modelos gratuitos vigentes en <a href="https://openrouter.ai/collections/free-models" target="_blank" rel="noreferrer">OpenRouter</a> y cambia el identificador en el script. La ficha de este endpoint gratuito de NVIDIA indica que las solicitudes pueden registrarse para seguridad y mejora del producto: no env&iacute;es datos personales, c&oacute;digo privado ni informaci&oacute;n confidencial.</p>
+          <p class="hint openrouter-doc-link">M&aacute;s informaci&oacute;n: <a href="https://openrouter.ai/docs/quickstart" target="_blank" rel="noreferrer">gu&iacute;a oficial de inicio r&aacute;pido</a> y <a href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free" target="_blank" rel="noreferrer">ficha del modelo de ejemplo</a>.</p>
+        </section>
+
+        <section id="kiro" class="panel kiro-panel">
+          <p class="section-kicker">Paso 8 &middot; Kiro, agente de IA</p>
+          <h3>Kiro en PyCharm: instala y configura el agente de IA</h3>
+
+          <div class="kiro-intro">
+            <div class="kiro-intro-copy">
+              <span class="kiro-intro-label">&iquest;Qu&eacute; es Kiro?</span>
+              <p><strong>Kiro es un agente de programaci&oacute;n con inteligencia artificial.</strong> Puede leer el contexto del proyecto, explicar c&oacute;digo, proponer y editar archivos, y ejecutar comandos. Usaremos Kiro CLI junto con el plugin Kiro with GUI para trabajar desde un panel dentro de PyCharm.</p>
+              <p>En esta secci&oacute;n instalar&aacute;s Kiro CLI y su plugin para abrir el agente desde PyCharm. Al terminar, el panel quedar&aacute; listo para trabajar en el proyecto.</p>
+            </div>
+            <div class="kiro-flow" aria-label="Flujo de trabajo con Kiro">
+              <div><span>01</span><strong>Describe</strong><small>Explica qu&eacute; necesitas</small></div>
+              <b aria-hidden="true">&rarr;</b>
+              <div><span>02</span><strong>Revisa</strong><small>Eval&uacute;a el plan y el diff</small></div>
+              <b aria-hidden="true">&rarr;</b>
+              <div><span>03</span><strong>Comprueba</strong><small>Ejecuta y valida</small></div>
+            </div>
+          </div>
+          <div class="kiro-prerequisites">
+            <div class="kiro-section-heading"><span>Antes de empezar</span><h4>Prepara Kiro CLI y PyCharm</h4></div>
+            <div class="kiro-prerequisite-grid">
+              <article class="kiro-info-card">
+                <span class="kiro-info-icon" aria-hidden="true">IDE</span>
+                <div><h5>PyCharm</h5><p>Usa PyCharm 2025.1 o posterior. La interfaz de Kiro se instala como un plugin desde el Marketplace de JetBrains.</p></div>
+              </article>
+              <article class="kiro-info-card">
+                <span class="kiro-info-icon" aria-hidden="true">CLI</span>
+                <div><h5>Kiro CLI instalado</h5><p>Instala Kiro CLI, no Kiro IDE. En Windows necesitas Windows 11 y PowerShell; al terminar, inicia sesi&oacute;n con tu cuenta de Kiro.</p></div>
+              </article>
+              <article class="kiro-info-card">
+                <span class="kiro-info-icon" aria-hidden="true">ID</span>
+                <div><h5>Cuenta de Kiro</h5><p>Ten a mano la cuenta con la que vas a autenticar el CLI. Los modelos y l&iacute;mites disponibles dependen del plan.</p></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="kiro-model-note"><span aria-hidden="true">i</span><p><strong>Modelo recomendado:</strong> empieza con la opci&oacute;n <strong>Auto</strong> de Kiro. Los modelos disponibles y el consumo dependen del plan y pueden cambiar.</p></div>
+
+          <div class="kiro-setup-heading"><span class="kiro-intro-label">Instalaci&oacute;n y configuraci&oacute;n</span><h4>Prepara el CLI y agrega Kiro with GUI a PyCharm</h4><p>Sigue este orden: instala y autentica Kiro CLI, instala el plugin y comprueba que el panel de Kiro aparezca en el IDE.</p></div>
+          <div class="timeline kiro-timeline">
+            <article class="kiro-stage-card kiro-stage-card--wide">
+              <header><span class="kiro-stage-number">01</span><div><span class="timeline-label">Instalaci&oacute;n</span><h4>Instala Kiro CLI en Windows</h4></div></header>
+              <ol class="steps">
+                <li>Abre la <a href="https://kiro.dev/docs/getting-started/installation/" target="_blank" rel="noreferrer">p&aacute;gina oficial de instalaci&oacute;n</a>, cambia de la pesta&ntilde;a <strong>IDE</strong> a <strong>CLI</strong> y descarga Kiro CLI para Windows 11. No instales Kiro IDE.</li>
+                <li>Ejecuta el instalador en PowerShell y espera el mensaje <strong>Installed successfully</strong>. Al terminar, abre una ventana nueva de PowerShell.</li>
+              </ol>
+              <figure class="image-card kiro-install-proof">
+                <img src="./images/kiro-cli-install-success.svg" alt="PowerShell confirma que Kiro CLI 2.36.0 se instal&oacute; correctamente." />
+                <figcaption>Al finalizar, PowerShell debe indicar <strong>Installed successfully</strong> y mostrar d&oacute;nde qued&oacute; instalado Kiro CLI.</figcaption>
+              </figure>
+            </article>
+            <article class="kiro-stage-card kiro-stage-card--wide">
+              <header><span class="kiro-stage-number">02</span><div><span class="timeline-label">Inicio y validaci&oacute;n</span><h4>Inicia sesi&oacute;n y comprueba la instalaci&oacute;n</h4></div></header>
+              <p>Copia y ejecuta estos comandos en PowerShell en el orden indicado:</p>
+              <div class="kiro-validation-commands">
+                <div class="kiro-validation-command" data-copy-scope>
+                  <div><strong><span>01</span>Comprueba la versi&oacute;n</strong><button class="copy-button" data-copy>Copiar</button></div>
+                  <pre><code>kiro-cli --version</code></pre>
+                </div>
+                <div class="kiro-validation-command" data-copy-scope>
+                  <div><strong><span>02</span>Ejecuta el diagn&oacute;stico</strong><button class="copy-button" data-copy>Copiar</button></div>
+                  <pre><code>kiro-cli diagnostic</code></pre>
+                </div>
+                <div class="kiro-validation-command" data-copy-scope>
+                  <div><strong><span>03</span>Inicia sesi&oacute;n</strong><button class="copy-button" data-copy>Copiar</button></div>
+                  <pre><code>kiro-cli login</code></pre>
+                </div>
+              </div>
+              <p class="kiro-validation-note">Completa la autenticaci&oacute;n de <code>kiro-cli login</code> en el navegador. El diagn&oacute;stico completo requiere que Kiro CLI est&eacute; abierto; si no lo est&aacute;, inicia la aplicaci&oacute;n con <code>kiro-cli launch</code> y vuelve a ejecutar el segundo comando.</p>
+            </article>
+            <article class="kiro-stage-card kiro-stage-card--wide">
+              <header><span class="kiro-stage-number">03</span><div><span class="timeline-label">Plugin de PyCharm</span><h4>Instala Kiro with GUI</h4></div></header>
+              <p>En PyCharm, abre <strong>File → Settings → Plugins → Marketplace</strong>, busca <strong>Kiro with GUI</strong> e instala el plugin. Si aparece el aviso de plugins de terceros, selecciona <strong>Accept</strong>. Reinicia PyCharm si lo solicita.</p>
+            </article>
+          </div>
+
+          <div class="kiro-install-gallery" aria-label="Pasos visuales para instalar el plugin Kiro with GUI">
+            <figure class="image-card kiro-install-card">
+              <div class="kiro-install-card-heading"><span>01</span><strong>Abre Plugins</strong></div>
+              <img src="./images/kiro-plugin-step-01.svg" alt="En PyCharm, el menú File está abierto y la opción Plugins está resaltada." />
+              <figcaption>En PyCharm, abre <strong>File → Settings → Plugins</strong>.</figcaption>
+            </figure>
+            <figure class="image-card kiro-install-card">
+              <div class="kiro-install-card-heading"><span>02</span><strong>Busca e instala</strong></div>
+              <img src="./images/kiro-plugin-step-02.svg" alt="Marketplace de plugins con Kiro with GUI en la búsqueda y el botón Install disponible." />
+              <figcaption>En <strong>Marketplace</strong>, busca <strong>Kiro with GUI</strong> y pulsa <strong>Install</strong>.</figcaption>
+            </figure>
+            <figure class="image-card kiro-install-card">
+              <div class="kiro-install-card-heading"><span>03</span><strong>Acepta el aviso</strong></div>
+              <img src="./images/kiro-plugin-step-03.svg" alt="Aviso de plugin de terceros para Kiro with GUI con el botón Accept resaltado." />
+              <figcaption>Si aparece el aviso de terceros, confirma con <strong>Accept</strong>.</figcaption>
+            </figure>
+            <figure class="image-card kiro-install-card">
+              <div class="kiro-install-card-heading"><span>04</span><strong>Abre Kiro</strong></div>
+              <img src="./images/kiro-plugin-step-04.svg" alt="PyCharm con el icono morado de Kiro visible en la barra lateral derecha." />
+              <figcaption>Reinicia PyCharm si lo pide y abre Kiro desde su icono en la barra lateral.</figcaption>
+            </figure>
+          </div>
+
+          <div class="timeline kiro-timeline kiro-config-timeline">
+            <article class="kiro-stage-card">
+              <header><span class="kiro-stage-number">04</span><div><span class="timeline-label">Configuraci&oacute;n</span><h4>Verifica el CLI desde el panel de Kiro</h4></div></header>
+              <ol class="steps">
+                <li>Abre Kiro desde el icono morado que aparece en la barra lateral de PyCharm.</li>
+                <li>Abre <strong>Manage &rarr; Settings</strong> (o <strong>Settings &rarr; Tools &rarr; Kiro</strong>) y ubica el campo <strong>kiro-cli Path</strong>.</li>
+                <li>Si aparece <strong>kiro-cli not found</strong>, copia el comando que corresponde a tu sistema operativo. Pega en <strong>kiro-cli Path</strong> la ruta que te muestre la terminal.</li>
+                <li>En <strong>Manage &rarr; Auth</strong>, comprueba que la sesi&oacute;n est&eacute; iniciada. Si no, ejecuta <code>kiro-cli login</code> y vuelve al panel.</li>
+              </ol>
+              <div class="kiro-config-support">
+                <figure class="image-card kiro-config-guide">
+                  <img src="./images/kiro-panel-settings-guide.svg" alt="Panel de Kiro con los controles Manage, Settings y el campo kiro-cli Path marcados con los n&uacute;meros 1, 2 y 3." />
+                  <figcaption><strong>1.</strong> Manage &nbsp; <strong>2.</strong> Settings &nbsp; <strong>3.</strong> Campo <code>kiro-cli Path</code></figcaption>
+                </figure>
+                <div class="kiro-path-commands">
+                  <p>El comando cambia seg&uacute;n el sistema y la terminal:</p>
+                  <div class="kiro-validation-command" data-copy-scope>
+                    <div><strong>Windows &middot; PowerShell</strong><button class="copy-button" data-copy>Copiar</button></div>
+                    <pre><code>Get-Command kiro-cli | Select-Object -ExpandProperty Source</code></pre>
+                  </div>
+                  <div class="kiro-validation-command" data-copy-scope>
+                    <div><strong>macOS/Linux &middot; Terminal</strong><button class="copy-button" data-copy>Copiar</button></div>
+                    <pre><code>command -v kiro-cli</code></pre>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="hint kiro-doc-links">
+            Documentaci&oacute;n: <a href="https://kiro.dev/docs/getting-started/installation/" target="_blank" rel="noreferrer">instalar Kiro CLI</a>,
+            <a href="https://plugins.jetbrains.com/plugin/30960-kiro-with-gui" target="_blank" rel="noreferrer">plugin Kiro with GUI</a>,
+            <a href="https://kiro.dev/docs/models/available-models/" target="_blank" rel="noreferrer">modelos disponibles</a> y
+            <a href="https://kiro.dev/pricing/" target="_blank" rel="noreferrer">planes y cr&eacute;ditos</a>.
+          </p>
+        </section>
+
+        <section id="ai-options" class="panel ai-options-panel">
+          <p class="section-kicker">Paso 9 &middot; Agentes y modelos de IA</p>
+          <h3>Conecta otros agentes y modelos desde PyCharm</h3>
+          <p class="support-intro">AI Chat permite iniciar agentes integrados, conectar algunos proveedores con tu propia cuenta o clave, y conversar con modelos locales. Las opciones de acceso dependen de cada proveedor.</p>
+
+          <div class="ai-options-cards">
+            <article class="ai-options-card">
+              <span class="timeline-label">Agentes integrados</span>
+              <h4>Usa una cuenta o suscripci&oacute;n compatible</h4>
+              <ul>
+                <li><strong>Codex:</strong> puedes autorizarlo con una cuenta de ChatGPT, una clave API de OpenAI o JetBrains AI.</li>
+                <li><strong>Claude Agent:</strong> se puede activar con JetBrains AI, una clave API de Anthropic o Anthropic Console.</li>
+                <li><strong>Otros agentes:</strong> busca opciones compatibles con ACP en <strong>More Agents</strong>; cada una tiene su propio proceso de acceso.</li>
+              </ul>
+            </article>
+            <article class="ai-options-card">
+              <span class="timeline-label">Proveedores y modelos</span>
+              <h4>Conecta servicios externos o locales</h4>
+              <ul>
+                <li><strong>API de terceros:</strong> configura OpenAI, Anthropic o un endpoint compatible con OpenAI; Qwen puede usarse si el proveedor ofrece esa API.</li>
+                <li><strong>Modelos locales:</strong> conecta Ollama o LM Studio y selecciona un modelo, como Qwen, en AI Chat.</li>
+                <li>Los modelos locales se pueden usar en el chat; la documentaci&oacute;n actual indica que no est&aacute;n disponibles para agentes.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="ai-options-workflow">
+            <div>
+              <span class="timeline-label">Flujo general</span>
+              <h4>Selecciona una opci&oacute;n e inicia su configuraci&oacute;n</h4>
+              <ol class="steps">
+                <li>Abre <strong>AI Chat</strong> en PyCharm y despliega el selector de agentes o proveedores.</li>
+                <li>Elige el agente o proveedor. Para algunos agentes, AI Chat abrir&aacute; una conversaci&oacute;n y deber&aacute;s enviar un primer mensaje para iniciar la activaci&oacute;n.</li>
+                <li>Sigue el flujo de esa opci&oacute;n: inicia sesi&oacute;n y acepta la instalaci&oacute;n del agente, o configura la API key/modelo local en <strong>Settings &rarr; Tools &rarr; AI Assistant &rarr; Providers &amp; API keys</strong>.</li>
+                <li>Cuando termine la activaci&oacute;n, inicia una conversaci&oacute;n nueva si se solicita y selecciona el agente o modelo para usarlo.</li>
+              </ol>
+            </div>
+            <div class="ai-options-gallery" aria-label="Ejemplos para seleccionar y activar agentes en AI Chat">
+              <figure class="image-card ai-options-image-card">
+                <img src="./images/jetbrains-ai-chat-options.svg" alt="Selector de AI Chat en PyCharm con JetBrains AI, Claude Agent, Codex, Junie, GitHub Copilot, agentes ACP y proveedores externos o locales." />
+                <figcaption><strong>1.</strong> JetBrains AI &nbsp; <strong>2.</strong> Agentes &nbsp; <strong>3.</strong> Proveedores externos o locales.</figcaption>
+              </figure>
+              <figure class="image-card ai-options-image-card">
+                <img src="./images/jetbrains-ai-chat-codex.svg" alt="AI Chat con Codex seleccionado y una indicaci&oacute;n para enviar el primer mensaje e iniciar la sesi&oacute;n." />
+                <figcaption><strong>1.</strong> Agente seleccionado &nbsp; <strong>2.</strong> Env&iacute;a el primer mensaje para iniciar la activaci&oacute;n cuando se solicite.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <p class="ai-options-note"><strong>Ten en cuenta:</strong> pagar una suscripci&oacute;n a un servicio no garantiza que cualquier agente pueda usarla directamente. Revisa el m&eacute;todo de acceso que ofrece esa opci&oacute;n; en algunos casos necesitar&aacute;s JetBrains AI, una API key o una cuenta compatible.</p>
+          <p class="hint ai-options-links">M&aacute;s informaci&oacute;n: <a href="https://www.jetbrains.com/help/ai-assistant/activate-agents.html" target="_blank" rel="noreferrer">activar agentes</a>, <a href="https://www.jetbrains.com/help/ai-assistant/use-custom-models.html" target="_blank" rel="noreferrer">conectar modelos externos o locales</a> y <a href="https://www.jetbrains.com/help/ai-assistant/ai-chat.html" target="_blank" rel="noreferrer">usar AI Chat</a>.</p>
+        </section>
+
+        <section id="kiro-practice" class="panel kiro-panel">
+          <p class="section-kicker">Paso 10 &middot; Pr&aacute;ctica con agentes de IA</p>
+          <h3>Programa con agentes de IA: pide, revisa, ejecuta y valida</h3>
+          <p class="support-intro">Abre <code>modulo-01/ejercicios/04_funciones.py</code> y env&iacute;a este requerimiento al agente que elegiste:</p>
+          <div class="command-block kiro-prompt-block">
+            <div class="command-head">
+              <h4>Requerimiento para el agente</h4>
+              <button class="copy-button" data-copy>Copiar</button>
+            </div>
+            <pre><code>En modulo-01/ejercicios/04_funciones.py, agrega una funci&oacute;n llamada calcular_progreso(completados, total) que retorne el porcentaje completado como un n&uacute;mero entre 0 y 100. Si total es 0, debe retornar 0. Agrega ejemplos de uso al final del archivo. No edites otros archivos. Antes de cambiar el c&oacute;digo, expl&iacute;came el plan y espera mi aprobaci&oacute;n. Despu&eacute;s de implementar, dime c&oacute;mo comprobar los resultados.</code></pre>
+          </div>
+          <ol class="kiro-validation-steps">
+            <li><span>01</span><div><strong>Lee el plan</strong><p>Verifica que el agente entendi&oacute; el archivo, la f&oacute;rmula y el caso <code>total = 0</code>.</p></div></li>
+            <li><span>02</span><div><strong>Inspecciona el diff</strong><p>Ubica la funci&oacute;n, sus argumentos, el valor que retorna y el caso especial.</p></div></li>
+            <li><span>03</span><div><strong>Ejecuta y comprueba</strong><p>Verifica que 2 de 4 produzca 50 y que el caso con total 0 produzca 0.</p></div></li>
+            <li><span>04</span><div><strong>Guarda cuando lo entiendas</strong><p>Si algo falla, comparte el error con el agente. Cuando la mejora funcione, revisa <code>git diff</code>. Puedes pedirle que cree el commit despu&eacute;s de revisar los archivos que incluir&aacute;. Luego, sube los cambios a GitHub desde la rama <code>DEV</code>.</p></div></li>
+          </ol>
+
+          <div class="kiro-practice-heading">
+            <h4>Pide al agente que prepare el commit</h4>
+            <p>Despu&eacute;s de comprobar el resultado y revisar el diff, puedes enviarle una solicitud como esta:</p>
+          </div>
+          <div class="command-block kiro-prompt-block">
+            <div class="command-head">
+              <h4>Solicitud para crear el commit</h4>
+              <button class="copy-button" data-copy>Copiar</button>
+            </div>
+            <pre><code>Revisa git status y el diff de los cambios que acabamos de validar. No edites archivos ni incluyas cambios ajenos a este ejercicio. Mu&eacute;strame qu&eacute; archivos vas a incluir y espera mi autorizaci&oacute;n. Cuando te autorice, crea un commit con el mensaje &quot;Agrega c&aacute;lculo de progreso&quot;. No hagas push.</code></pre>
+          </div>
+
+          <div class="kiro-responsibility"><span aria-hidden="true">&#10003;</span><p><strong>El agente propone; t&uacute; decides.</strong> Antes de guardar el cambio, aseg&uacute;rate de poder explicar qu&eacute; se modific&oacute; y c&oacute;mo comprobaste que funciona.</p></div>
+        </section>
+
+        <section id="proyecto-final" class="panel final-project-panel">
+          <p class="section-kicker">Paso 11 &middot; Proyecto final</p>
+          <h3>De los datos p&uacute;blicos a un tablero publicado</h3>
+          <p class="support-intro">Trabaja con un agente de IA para explorar un conjunto de datos, responder una pregunta y compartir los resultados en una p&aacute;gina web. Primero construiremos un ejemplo entre todos; despu&eacute;s crear&aacute;s uno propio.</p>
+
+          <div class="final-project-timeline" aria-label="Din&aacute;mica de dos horas">
+            <article><span>15 min</span><strong>Prepara</strong><p>Abre PyCharm, confirma que el entorno <code>RAGLAB</code> funciona y selecciona el agente.</p></article>
+            <article><span>30 min</span><strong>Explora COVID-19</strong><p>Descarga datos filtrados, define una pregunta y construye el tablero con el grupo.</p></article>
+            <article><span>60 min</span><strong>Haz tu proyecto</strong><p>Elige un tema y datos p&uacute;blicos; crea tu an&aacute;lisis y publ&iacute;calo desde tu fork.</p></article>
+            <article><span>15 min</span><strong>Comparte</strong><p>Muestra la URL de tu p&aacute;gina y explica un hallazgo en un minuto.</p></article>
+          </div>
+
+          <div class="final-project-demo">
+            <div>
+              <span class="timeline-label">Ejemplo guiado &middot; COVID-19</span>
+              <h4>Construyamos juntos un tablero de COVID-19</h4>
+              <p>En este ejemplo vas a convertir un CSV en un tablero HTML con ayuda de un agente. Descarga los datos y env&iacute;a los prompts de abajo, en orden, dentro de la misma conversaci&oacute;n de PyCharm. Completa el departamento y el periodo que elegiste. El conjunto tiene m&aacute;s de seis millones de filas, por eso trabajaremos con un filtro.</p>
+              <ol class="steps final-project-demo-steps">
+                <li>Abre el <a href="https://www.datos.gov.co/Salud-y-Protecci-n-Social/Casos-positivos-de-COVID-19-en-Colombia-/gt2j-8ykr/about_data" target="_blank" rel="noreferrer">conjunto de datos de COVID-19</a>, entra a la vista de datos y revisa las columnas y el periodo cubierto.</li>
+                <li>Usa <strong>Filtrar</strong> para elegir un departamento y un periodo corto. Revisa el n&uacute;mero de filas; si siguen siendo muchas, reduce el periodo.</li>
+                <li>Abre <strong>Exportar</strong> y descarga el resultado como CSV. Si hace falta, crea la carpeta <code>modulo-01/proyectos/demo-covid/datos/</code> y gu&aacute;rdalo como <code>casos_covid.csv</code>.</li>
+                <li>Usaremos esta pregunta: <em>&iquest;C&oacute;mo evolucionaron por mes los casos reportados en [departamento] durante [periodo]?</em> Reemplaza los campos entre corchetes por el filtro que descargaste.</li>
+              </ol>
+            </div>
+            <aside class="final-project-data-note"><strong>Cuida el alcance</strong><p>Analiza totales y tendencias agregadas. No publiques filas individuales del CSV en la p&aacute;gina. Anota el enlace de la fuente, el periodo analizado y las limitaciones del conjunto.</p></aside>
+          </div>
+
+          <div class="final-project-prompt-sequence">
+            <h5>Prompts listos para el ejemplo</h5>
+            <p>Env&iacute;a el primero y revisa el plan del agente. Cuando est&eacute;s de acuerdo, env&iacute;a el segundo para crear los archivos. Despu&eacute;s ejecuta el comando y usa el &uacute;ltimo prompt para revisar el resultado. Reemplaza los campos entre corchetes por los datos de tu descarga.</p>
+            <div class="command-block final-project-prompt">
+              <div class="command-head"><h4>1. Diseña el plan del script de análisis COVID</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>Quiero planear un script reproducible en Python para analizar los casos positivos de COVID-19 en Colombia. Usa el CSV que guard&eacute; en modulo-01/proyectos/demo-covid/datos/casos_covid.csv. Mi filtro es [departamento] y [periodo].
+
+Primero inspecciona la estructura del archivo: nombres de columnas, tipos de datos, cantidad de filas, valores faltantes y posibles duplicados. No muestres filas individuales ni calcules todav&iacute;a resultados agregados.
+
+El script deber&aacute; responder: &iquest;c&oacute;mo evolucion&oacute; mes a mes el n&uacute;mero de casos reportados durante el periodo seleccionado? No respondas esta pregunta con un an&aacute;lisis manual; define c&oacute;mo el c&oacute;digo Python calcular&aacute; la respuesta usando las columnas que realmente existan. Identifica las columnas de fecha y departamento, explica los filtros y pasos de limpieza, y propone dos indicadores y dos gr&aacute;ficos calculables con esos datos. No inventes columnas ni supongas que cada fila representa un caso sin comprobarlo.
+
+Incluye la fuente: https://www.datos.gov.co/Salud-y-Protecci-n-Social/Casos-positivos-de-COVID-19-en-Colombia-/gt2j-8ykr/about_data. Resume las limitaciones que el script deber&aacute; mostrar. Por ahora no crees ni modifiques archivos ni implementes el c&oacute;digo: entr&eacute;game el plan de c&aacute;lculo y espera mi aprobaci&oacute;n. Despu&eacute;s te pedir&eacute; escribir y ejecutar el script.</code></pre>
+            </div>
+            <div class="command-block final-project-prompt">
+              <div class="command-head"><h4>2. Escribe el script Python y genera el tablero</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>Apruebo el plan. Implem&eacute;ntalo dentro de estas rutas: crea modulo-01/proyectos/demo-covid/analisis.py para analizar con pandas el archivo modulo-01/proyectos/demo-covid/datos/casos_covid.csv, y genera docs/proyectos/demo-covid/index.html con matplotlib y un gr&aacute;fico mensual m&aacute;s otro gr&aacute;fico adecuado a las columnas que encontraste. Guarda los gr&aacute;ficos en docs/proyectos/demo-covid/graficos/ y enl&aacute;zalos con rutas relativas. Muestra el departamento y periodo filtrados, dos indicadores, un hallazgo, la fuente enlazada y las limitaciones. No inventes datos, no incluyas filas individuales, no copies el CSV a docs ni modifiques otros archivos. Al terminar, dime c&oacute;mo ejecutar el an&aacute;lisis y abrir el tablero.</code></pre>
+            </div>
+            <div class="command-block final-project-run-command">
+              <div class="command-head"><h4>3. Ejecuta el an&aacute;lisis desde la ra&iacute;z del repositorio</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>python modulo-01/proyectos/demo-covid/analisis.py</code></pre>
+            </div>
+            <div class="command-block final-project-prompt">
+              <div class="command-head"><h4>4. Comprueba los datos y el tablero</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>Revisa el an&aacute;lisis y el HTML del tablero COVID. Comprueba que los c&aacute;lculos usen las columnas correctas y el filtro de [departamento] y [periodo], y que los gr&aacute;ficos reflejen los datos del CSV. Verifica que la p&aacute;gina muestre la fuente, el periodo, un hallazgo y las limitaciones, sin filas individuales. Si encuentras errores, expl&iacute;camelos y dime c&oacute;mo corregirlos.</code></pre>
+            </div>
+            <p>Por &uacute;ltimo, abre <code>docs/proyectos/demo-covid/index.html</code> en el navegador y revisa el resultado: los indicadores, los gr&aacute;ficos, la fuente y las limitaciones.</p>
+          </div>
+
+          <div class="final-project-transition"><span class="timeline-label">Despu&eacute;s de la demostraci&oacute;n</span><h4>Ahora crea tu propio tablero</h4><p>Repite el mismo recorrido con un tema que te interese. Durante la hora de trabajo, t&uacute; eliges el conjunto de datos; el agente te acompa&ntilde;a en el an&aacute;lisis y la programaci&oacute;n.</p></div>
+
+          <div class="final-project-minimum">
+            <div class="final-project-heading"><span class="timeline-label">Tu proyecto individual &middot; 60 minutos</span><h4>Elige un tema que te interese</h4><p>Dedica los primeros minutos a encontrar un CSV p&uacute;blico peque&ntilde;o y una pregunta concreta. Si el archivo es grande, f&iacute;ltralo antes de empezar. El objetivo es terminar y publicar una primera versi&oacute;n.</p></div>
+            <div class="final-project-deliverables">
+              <article><span>01</span><strong>Una pregunta</strong><p>Debe poder responderse con las columnas disponibles.</p></article>
+              <article><span>02</span><strong>Dos indicadores</strong><p>Resume medidas que ayuden a responder la pregunta.</p></article>
+              <article><span>03</span><strong>Dos gr&aacute;ficos</strong><p>Generados con pandas y matplotlib para comparar o mostrar tendencias.</p></article>
+              <article><span>04</span><strong>Un hallazgo y un l&iacute;mite</strong><p>Explica qu&eacute; encontraste y qu&eacute; no permiten concluir los datos.</p></article>
+            </div>
+          </div>
+
+          <div class="final-project-student-tips">
+            <article><strong>Escoge un conjunto manejable</strong><p>Busca un CSV descargable sin registro ni clave API. Filtra por fecha o territorio si contiene demasiadas filas.</p></article>
+            <article><strong>Haz una pregunta descriptiva</strong><p>Por ejemplo: &iquest;c&oacute;mo cambia una medida por mes o qu&eacute; categor&iacute;as tienen los valores m&aacute;s altos?</p></article>
+            <article><strong>Verifica antes de publicar</strong><p>Comprueba que los indicadores tengan sentido, cita la fuente y el periodo, y no subas datos sensibles ni el CSV original.</p></article>
+          </div>
+
+          <div class="final-project-prompts">
+            <div class="final-project-heading">
+              <span class="timeline-label">Prompts copiables</span>
+              <h4>Construye el proyecto por etapas</h4>
+              <p>Usa estos prompts en tu propio proyecto y reemplaza los campos entre corchetes con tus rutas, tema, fuente y pregunta.</p>
+            </div>
+            <div class="command-block final-project-prompt">
+              <div class="command-head"><h4>1. Inspecciona los datos y propone un plan</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>Quiero crear un tablero de an&aacute;lisis con el archivo CSV que descargu&eacute; en [ruta del archivo]. Primero inspecciona los nombres de las columnas, tipos de datos, cantidad de filas, valores faltantes y posibles duplicados. No muestres ni publiques filas individuales. Ay&uacute;dame a formular una pregunta descriptiva que se pueda responder con estos datos, dos indicadores y dos gr&aacute;ficos sencillos. Resume las limitaciones y la fuente de los datos. No edites archivos todav&iacute;a: expl&iacute;came el plan y espera mi aprobaci&oacute;n.</code></pre>
+            </div>
+            <div class="command-block final-project-prompt">
+              <div class="command-head"><h4>2. Genera el an&aacute;lisis y la p&aacute;gina HTML</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>Apruebo el plan. Implementa el an&aacute;lisis con pandas y genera los gr&aacute;ficos con matplotlib. Guarda el script en modulo-01/proyectos/[nombre]/analisis.py y el tablero est&aacute;tico en docs/proyectos/[nombre]/index.html. Guarda los gr&aacute;ficos en docs/proyectos/[nombre]/graficos/ y enl&aacute;zalos con rutas relativas desde el HTML. La p&aacute;gina debe incluir la pregunta, la fuente y el periodo, dos indicadores, dos gr&aacute;ficos, un hallazgo y las limitaciones. No incluyas filas individuales, no copies el CSV a docs ni modifiques archivos fuera de estas carpetas. Al terminar, explica c&oacute;mo ejecutar el an&aacute;lisis y revisar el resultado.</code></pre>
+            </div>
+            <div class="command-block final-project-prompt">
+              <div class="command-head"><h4>3. Comprueba el tablero</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>Revisa el script y el tablero que generaste. Comprueba que el an&aacute;lisis use la pregunta acordada, que los indicadores y gr&aacute;ficos correspondan a los datos y que el HTML abra correctamente sin servidor. Verifica que la fuente, el periodo y las limitaciones aparezcan en la p&aacute;gina, y que no se incluyan filas individuales ni el CSV. No hagas commit ni push. Dame los pasos para probarlo localmente y una lista breve de los archivos que debo revisar.</code></pre>
+            </div>
+          </div>
+
+          <div class="final-project-run">
+            <div><span class="timeline-label">Prueba local</span><h4>Genera y abre tu tablero antes de publicarlo</h4><p>Ejecuta el an&aacute;lisis desde la carpeta ra&iacute;z del repositorio. Luego abre el archivo <code>docs/proyectos/[nombre]/index.html</code> en el navegador y confirma que aparezcan los indicadores, los gr&aacute;ficos y la fuente.</p></div>
+            <div class="command-block final-project-run-command">
+              <div class="command-head"><h4>PowerShell o Terminal</h4><button class="copy-button" data-copy>Copiar</button></div>
+              <pre><code>python modulo-01/proyectos/[nombre]/analisis.py</code></pre>
+            </div>
+          </div>
+
+          <div class="final-project-publish">
+            <div>
+              <span class="timeline-label">Publica tu resultado</span>
+              <h4>Publica tu tablero propio desde el fork</h4>
+              <p>El tablero debe quedar en <code>docs/proyectos/[nombre]/index.html</code>. Conserva la p&aacute;gina principal del curso y sube solo el script, los gr&aacute;ficos y el tablero; no agregues el CSV descargado.</p>
+            </div>
+            <ol class="steps">
+              <li>Revisa los archivos con <code>git status</code> y el diff. Confirma el cambio y haz Push de la rama <code>DEV</code> a tu fork.</li>
+              <li>En GitHub, abre <strong>Settings &rarr; Pages</strong>. En <strong>Build and deployment</strong>, elige <strong>Deploy from a branch</strong>, selecciona la rama <code>DEV</code> y la carpeta <code>/docs</code>; guarda la configuraci&oacute;n.</li>
+              <li>Abre la URL que GitHub muestra en esa misma secci&oacute;n y a&ntilde;ade <code>proyectos/[nombre]/</code>. Comprueba que el tablero y sus gr&aacute;ficos carguen.</li>
+            </ol>
+          </div>
+          <p class="hint final-project-pages-link">Consulta la <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noreferrer">gu&iacute;a oficial para configurar la fuente de GitHub Pages</a> si el repositorio no muestra la opci&oacute;n esperada.</p>
+
+          <div class="final-project-showcase"><strong>Cierre &middot; un minuto por persona</strong><span>Comparte la URL publicada, la pregunta que investigaste y un hallazgo. Menciona tambi&eacute;n una limitaci&oacute;n de los datos.</span></div>
+        </section>
+
+        <section id="errores" class="panel">
+          <p class="section-kicker">Soporte</p>
+          <h3>Si algo se detiene, retoma desde el paso correspondiente</h3>
+          <p class="support-intro">Busca el síntoma y vuelve a la sección indicada. Así podrás resolverlo sin repetir toda la configuración.</p>
+          <div class="timeline support-grid">
+            <article>
+              <span class="timeline-label">Miniconda · Paso 3</span>
+              <h4><code>conda</code> no se reconoce</h4>
+              <p>En Windows, abre <strong>Anaconda Prompt</strong> desde Inicio; el instalador recomienda dejar desmarcada la opción para agregar Conda al <code>PATH</code>. En macOS o Linux, abre una terminal nueva después de instalar.</p>
+            </article>
+            <article>
+              <span class="timeline-label">PyCharm · Paso 4</span>
+              <h4>No aparece tu fork al clonar</h4>
+              <p>En <strong>Settings → Version Control → GitHub</strong>, confirma que PyCharm inició sesión con la cuenta que contiene tu fork de <code>RAGLAB</code>. Luego vuelve a <strong>Clone Repository</strong> y selecciona ese repositorio.</p>
+            </article>
+            <article>
+              <span class="timeline-label">Entorno · Paso 4</span>
+              <h4>PyCharm no encuentra Python</h4>
+              <p>En la configuración del intérprete, agrega un intérprete Conda existente y selecciona el entorno <code>RAGLAB</code>. Si aún no existe, créalo desde la carpeta raíz con <code>conda env create -f RAGLAB.yml</code> y luego actívalo con <code>conda activate RAGLAB</code>.</p>
+            </article>
+            <article>
+              <span class="timeline-label">Kiro · Paso 8</span>
+              <h4>Kiro no aparece en PyCharm</h4>
+              <p>Confirma que <strong>Kiro with GUI</strong> figure como instalado en <strong>Settings → Plugins → Installed</strong>. Reinicia PyCharm y comprueba que el comando del CLI esté configurado en <strong>Manage → Settings</strong>.</p>
+            </article>
+            <article>
+              <span class="timeline-label">Git · Paso 6</span>
+              <h4>El commit o Push falla</h4>
+              <p>Revisa <code>git status</code> y confirma que estás en la rama <code>DEV</code>. Si Git solicita identidad, configura el nombre y el correo asociados a tu cuenta de GitHub; después vuelve a intentar el commit y <code>git push origin DEV</code>.</p>
+            </article>
+            <article>
+              <span class="timeline-label">Instalación · Pasos 3 y 4</span>
+              <h4>La creación del entorno demora</h4>
+              <p>La primera instalación descarga dependencias como <code>torch</code> y <code>transformers</code>. Mantén abierta la terminal y espera a que termine; si aparece un error, comparte el primer mensaje de fallo antes de volver a ejecutar el comando.</p>
+            </article>
+            <article class="support-howto">
+              <span class="timeline-label">Para pedir ayuda</span>
+              <h4>Comparte el contexto del error</h4>
+              <p>Indica el paso que seguías, qué esperabas que ocurriera y qué ocurrió. Copia el mensaje completo de la terminal o adjunta una captura donde se vea la ventana relevante.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="checklist" class="panel">
+          <p class="section-kicker">Cierre</p>
+          <h3>Checklist: del espacio de trabajo al proyecto publicado</h3>
+          <p class="support-intro">El módulo queda completo cuando puedes recorrer y explicar este flujo:</p>
+          <ol class="closing-checklist">
+            <li><span>01</span><div><strong>Proyecto listo</strong><p>Git configurado; fork de <code>RAGLAB</code> creado en tu cuenta y abierto en PyCharm desde la rama <code>DEV</code>.</p></div></li>
+            <li><span>02</span><div><strong>Entorno preparado</strong><p>Miniconda instalado, entorno <code>RAGLAB</code> creado desde <code>RAGLAB.yml</code> y seleccionado como intérprete de PyCharm.</p></div></li>
+            <li><span>03</span><div><strong>Python comprobado</strong><p>Ejecutaste los cuatro ejercicios: hola Python, variables y tipos, condicionales y bucles, y funciones.</p></div></li>
+            <li><span>04</span><div><strong>Cambio comprendido y validado</strong><p>Con un agente, planteaste una mejora concreta, revisaste el plan y el diff, ejecutaste el script y comprobaste los resultados esperados.</p></div></li>
+            <li><span>05</span><div><strong>Trabajo guardado y compartido</strong><p>Creaste un commit que puedes explicar y lo subiste a tu fork en GitHub con Push desde <code>DEV</code>.</p></div></li>
+            <li><span>06</span><div><strong>Proyecto final publicado</strong><p>Analizaste datos p&uacute;blicos, creaste un tablero HTML con su fuente y limitaciones, lo publicaste en GitHub Pages y compartiste un hallazgo.</p></div></li>
+          </ol>
+          <div class="closing-note"><strong>Recuerda:</strong> el agente propone el cambio; tú verificas que cumple el requerimiento antes de guardarlo y compartirlo.</div>
+        </section>
+      </main>
+    </div>
+    <footer class="course-footer">
+      <div class="course-footer-inner">
+        <p>RAG-LAB <span>&middot;</span> Curso de chatbots inteligentes</p>
+        <img src="./images/brand/datalab-footer.jpg" alt="DataLab UNAL" />
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

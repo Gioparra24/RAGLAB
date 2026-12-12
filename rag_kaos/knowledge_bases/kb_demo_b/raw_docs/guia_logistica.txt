@@ -1,0 +1,77 @@
+GUÍA OPERATIVA DE LOGÍSTICA Y DISTRIBUCIÓN — VERSIÓN 3.2
+Departamento de Operaciones — Uso Interno
+========================================================
+
+CAPÍTULO 1: RECEPCIÓN Y CONTROL DE MERCANCÍAS
+
+1.1 Procedimiento de recepción en muelle
+Todo ingreso de mercancía debe ser registrado en el sistema WMS (Warehouse Management System) dentro de los 30 minutos posteriores a la descarga. El operador de muelle debe verificar: cantidad de bultos contra albarán, estado del embalaje externo, temperatura del vehículo en caso de producto refrigerado (máximo 4 °C) y coincidencia del número de lote con la orden de compra. Las discrepancias se registran en el formulario F-REC-01 y se notifican al responsable de compras antes de las 2 horas de detectada la incidencia.
+
+1.2 Categorías de mercancía y zonas de almacén
+El almacén se divide en cuatro zonas: (A) Productos secos a temperatura ambiente (15–25 °C), (B) Productos refrigerados (0–4 °C), (C) Productos congelados (–18 °C o inferior), (D) Materiales peligrosos con ventilación forzada y sistema contraincendios. Cada palé debe llevar etiqueta de zona, referencia, fecha de caducidad y número de lote. No está permitido mezclar referencias en un mismo palé sin autorización del jefe de almacén.
+
+1.3 Control de calidad en recepción
+Se toma muestra estadística del 10% de las unidades por referencia en cada recepción. Las muestras son inspeccionadas por el equipo de calidad en las 4 horas siguientes a la recepción. Cualquier lote con más de un 2% de unidades defectuosas se bloquea automáticamente en el sistema WMS hasta resolución del departamento de calidad. El proveedor dispone de 72 horas para proporcionar plan de acción correctivo.
+
+CAPÍTULO 2: ALMACENAMIENTO Y GESTIÓN DE INVENTARIO
+
+2.1 Método de rotación FEFO
+Para productos con fecha de caducidad se aplica el método FEFO (First Expired, First Out): los productos con caducidad más próxima deben ubicarse en las posiciones de picking de primer acceso. El sistema WMS genera alertas automáticas cuando la fecha de caducidad de un lote es inferior a 30 días. Los productos caducados son bloqueados automáticamente y trasladados a la zona de mermas para destrucción certificada.
+
+2.2 Inventario cíclico
+Se realiza inventario cíclico rotativo con una frecuencia de: clase A (productos de alto valor): semanal; clase B (valor medio): mensual; clase C (bajo valor): trimestral. Las desviaciones superiores al 1% en clase A o al 3% en clase B deben ser investigadas en las 24 horas siguientes. El resultado del inventario se reporta al director de operaciones en informe mensual con análisis de causa raíz de las principales desviaciones.
+
+2.3 Capacidad y eficiencia del almacén
+La ocupación máxima operativa del almacén es del 85% de la capacidad total. Por encima de este umbral se activa el protocolo de desbordamiento que incluye: negociación de almacenamiento externo con proveedores logísticos homologados, priorización de salidas y revisión de órdenes de compra pendientes. La eficiencia de picking se mide en unidades por hora-persona con un objetivo mínimo de 120 unidades/hora.
+
+CAPÍTULO 3: PREPARACIÓN DE PEDIDOS Y EXPEDICIÓN
+
+3.1 Proceso de picking
+El picking se realiza por oleadas programadas en función del transporte de salida. Cada oleada genera una lista de picking en el terminal de radiofrecuencia del operario. Se valida cada unidad mediante escaneo de código de barras; el sistema rechaza automáticamente unidades de lote incorrecto o con fecha de caducidad fuera del rango. El error de picking admisible es de 0 unidades incorrectas por cada 500 líneas preparadas (tasa de error cero en clase A).
+
+3.2 Embalaje y unitarización
+Los pedidos de más de 10 referencias se consolidan en palés normalizados (EUR 1200×800 mm). El peso máximo por palé es de 800 kg. Los pedidos frágiles deben llevar protección de esquinas y etiqueta de manipulación especial. Para envíos internacionales se adjunta documentación de exportación (factura comercial, lista de empaque, certificado de origen) directamente en el palé bajo funda plástica protegida.
+
+3.3 Control de expedición
+Antes de autorizar la carga del vehículo se verifican: temperatura del remolque (para rutas refrigeradas), estado de los precintos de seguridad, coincidencia de matrícula con la hoja de ruta, y confirmación del seguro de transporte vigente. La carga queda registrada en el albarán de salida firmado por el transportista. El transportista dispone de 24 horas para notificar cualquier incidencia de carga.
+
+CAPÍTULO 4: TRANSPORTE Y DISTRIBUCIÓN
+
+4.1 Selección de transportistas
+Los transportistas deben estar homologados mediante auditoría anual que evalúa: estado de la flota, seguros en vigor, formación del personal en ADR (si aplica mercancías peligrosas), trazabilidad GPS en tiempo real y capacidad de gestión de devoluciones. Los transportistas con dos incidencias graves en 12 meses son suspendidos cautelarmente hasta revisión.
+
+4.2 Rutas y ventanas horarias
+Las rutas de distribución se planifican con software de optimización de rutas. Cada cliente tiene asignada una ventana horaria de entrega de 2 horas. Las entregas fuera de ventana deben ser acordadas con el cliente con un mínimo de 2 horas de antelación. El incumplimiento de ventana sin previo aviso genera una penalización al transportista equivalente al 5% del coste del flete de esa ruta.
+
+4.3 Gestión de incidencias en ruta
+Las incidencias en ruta (accidente, avería, robo, rechazo en destino) se comunican al centro de control logístico en un máximo de 30 minutos. El centro de control decide: continuar con vehículo alternativo, posponer entrega o generar orden de devolución. Las incidencias se registran en el sistema con fotografía geolocalizada como evidencia. El cliente es notificado proactivamente dentro de los 60 minutos siguientes a la incidencia.
+
+CAPÍTULO 5: DEVOLUCIONES Y LOGÍSTICA INVERSA
+
+5.1 Tipos de devolución
+Se distinguen tres tipos: (1) Devolución por error de expedición (responsabilidad del almacén, recogida en 24 horas, reposición en 48 horas a coste cero para el cliente); (2) Devolución por calidad deficiente (responsabilidad compartida, análisis de causa raíz en 5 días hábiles); (3) Devolución por desistimiento comercial (sujeta a condiciones contractuales, máximo 15 días desde la entrega).
+
+5.2 Proceso de recepción de devoluciones
+Las devoluciones llegan a la zona D del almacén. Se verifica la conformidad entre la referencia devuelta y la nota de devolución. Los productos en buen estado se reingresan al stock previo bloqueo de calidad de 24 horas. Los productos defectuosos o caducados se destruyen con acta certificada. Las devoluciones se procesan en el sistema WMS antes de las 4 horas de su llegada.
+
+5.3 Indicadores de logística inversa
+El ratio de devolución objetivo es menor al 1.5% sobre líneas expedidas. El coste de logística inversa se analiza mensualmente por cliente y por motivo. Un ratio superior al 3% en un cliente activa un proceso de mejora colaborativa entre operaciones, calidad y el equipo comercial asignado a ese cliente.
+
+CAPÍTULO 6: INDICADORES CLAVE DE DESEMPEÑO (KPI)
+
+6.1 KPIs de almacén
+- Exactitud de inventario: objetivo ≥ 99.5%
+- Tasa de error de picking: objetivo ≤ 0.1% por líneas
+- Ocupación media del almacén: objetivo entre 70% y 85%
+- Tiempo de ciclo de recepción: objetivo ≤ 2 horas desde descarga
+- Rotación de inventario: objetivo ≥ 12 veces al año para clase A
+
+6.2 KPIs de distribución
+- Tasa de entrega a tiempo (OTD): objetivo ≥ 97%
+- Tasa de pedidos perfectos: objetivo ≥ 95% (sin errores, sin daños, a tiempo)
+- Coste de transporte por kilómetro: revisión mensual con benchmark del sector
+- Tasa de incidencias en ruta: objetivo ≤ 0.5% sobre rutas totales
+- Satisfacción del cliente (CSAT logístico): objetivo ≥ 4.2/5.0
+
+6.3 Revisión y mejora continua
+Los KPIs se revisan en comité operativo semanal. Las desviaciones sostenidas durante 3 semanas consecutivas activan un plan de acción con responsable, fecha de resolución y métrica de cierre. Los resultados anuales se comparan con benchmarks del sector publicados por la asociación de operadores logísticos.
